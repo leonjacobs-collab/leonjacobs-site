@@ -15,12 +15,11 @@ export default function FrontmatterForm({ data, onChange }) {
   function handleTitleChange(e) {
     const title = e.target.value;
     const updates = { ...data, title };
-    // Auto-generate slug if it hasn't been manually edited
+    // Auto-generate slug and code for new posts, until the slug is edited by hand
     if (!data._slugEdited) {
       updates.slug = slugify(title);
+      updates.code = updates.slug.slice(0, 3).toUpperCase();
     }
-    // Auto-generate code from slug
-    updates.code = slugify(title).slice(0, 3).toUpperCase();
     onChange(updates);
   }
 
@@ -55,7 +54,7 @@ export default function FrontmatterForm({ data, onChange }) {
         <input
           type="text"
           value={data.slug || ""}
-          onChange={(e) => { update("slug", e.target.value); update("_slugEdited", true); }}
+          onChange={(e) => onChange({ ...data, slug: e.target.value, _slugEdited: true })}
           placeholder="auto-generated"
         />
       </div>

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import StatusBar from "../components/StatusBar.jsx";
+import SECTIONS from "../../../../lib/sections.json";
 
-const TABS = ["ALL", "WRITING", "BUILDING", "DESIGNING", "SHOWCASING"];
+const TABS = ["ALL", ...SECTIONS.map((s) => s.toUpperCase())];
 
 export default function PostList() {
   const [posts, setPosts] = useState([]);

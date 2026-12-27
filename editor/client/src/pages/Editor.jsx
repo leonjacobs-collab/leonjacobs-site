@@ -20,6 +20,13 @@ const DEFAULT_FM = {
   code: "",
 };
 
+/** Throw the server's own message when a request was refused */
+async function assertOk(res) {
+  if (res.ok) return;
+  const { error } = await res.json().catch(() => ({}));
+  throw new Error(error || `Request failed (${res.status})`);
+}
+
 export default function EditorPage() {
   const { section, slug } = useParams();
   const navigate = useNavigate();
@@ -45,6 +52,7 @@ export default function EditorPage() {
         setFrontmatter({
           title: data.frontmatter.title || "",
           slug: slug,
+          _slugEdited: true, // retitling an existing post must not change its URL
           section: data.frontmatter.section || section,
           tags: data.frontmatter.tags || [],
           date: data.frontmatter.date || "",
@@ -57,6 +65,13 @@ export default function EditorPage() {
       .catch(() => {});
   }, [section, slug, isNew]);
 
+  // Keep the address in step when a save renames, moves or creates a post
+  const followPost = useCallback((post) => {
+    if (post.section !== section || post.slug !== slug) {
+      navigate(`/edit/${post.section}/${post.slug}`, { replace: true });
+    }
+  }, [section, slug, navigate]);
+
   // Save
   const handleSave = useCallback(async (asDraft) => {
     setSaving(true);
@@ -65,11 +80,12 @@ export default function EditorPage() {
 
     try {
       if (isNew) {
-        await fetch("/api/posts", {
+        const res = await fetch("/api/posts", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             title: fm.title,
+            slug: fm.slug,
             section: fm.section,
             tags: fm.tags,
             date: fm.date,
@@ -79,21 +95,23 @@ export default function EditorPage() {
             body,
           }),
         });
-        // Navigate to the new post's edit URL
-        const newSlug = fm.slug || fm.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-        navigate(`/edit/${fm.section}/${newSlug}`, { replace: true });
+        await assertOk(res);
+        followPost(await res.json());
       } else {
-        await fetch(`/api/posts/${section}/${slug}`, {
+        const res = await fetch(`/api/posts/${section}/${slug}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ frontmatter: fm, body }),
         });
+        await assertOk(res);
+        followPost(await res.json());
       }
-    } catch {
-      // error handling could be added
+      setPublishResult(null);
+    } catch (err) {
+      setPublishResult({ error: err.message || "Save failed" });
     }
     setSaving(false);
-  }, [frontmatter, body, isNew, section, slug, navigate]);
+  }, [frontmatter, body, isNew, section, slug, navigate, followPost]);
 
   // Publish
   const handlePublish = useCallback(async () => {
@@ -108,7 +126,7 @@ export default function EditorPage() {
       // Save the file
       const saveEndpoint = isNew ? "/api/posts" : `/api/posts/${section}/${slug}`;
       const saveMethod = isNew ? "POST" : "PUT";
-      await fetch(saveEndpoint, {
+      const saved = await fetch(saveEndpoint, {
         method: saveMethod,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
@@ -117,6 +135,8 @@ export default function EditorPage() {
             : { frontmatter: fm, body }
         ),
       });
+      await assertOk(saved);
+      const savedPost = await saved.json();
 
       // Then git commit + push
       const res = await fetch("/api/git/publish", {
@@ -125,19 +145,24 @@ export default function EditorPage() {
         body: JSON.stringify({ message: `content: ${fm.title}` }),
       });
       const result = await res.json();
+      followPost(savedPost);
       setPublishResult(result.success ? "success" : { error: result.error || "Push failed" });
     } catch (err) {
       setPublishResult({ error: err.message || "Request failed" });
     }
     setPublishing(false);
     setTimeout(() => setPublishResult(null), 4000);
-  }, [frontmatter, body, isNew, section, slug]);
+  }, [frontmatter, body, isNew, section, slug, followPost]);
 
   // Delete
   const handleDelete = useCallback(async () => {
     if (isNew) return;
-    await fetch(`/api/posts/${section}/${slug}`, { method: "DELETE" });
-    navigate("/");
+    try {
+      await assertOk(await fetch(`/api/posts/${section}/${slug}`, { method: "DELETE" }));
+      navigate("/");
+    } catch (err) {
+      setPublishResult({ error: err.message || "Delete failed" });
+    }
   }, [section, slug, isNew, navigate]);
 
   // Preview in dev server

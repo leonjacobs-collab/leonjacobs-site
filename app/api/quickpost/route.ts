@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { SECTIONS } from "@/lib/sections";
 
 /**
  * POST /api/quickpost
@@ -25,11 +26,6 @@ const BRANCH = "main";
 
 // Nested repo: the actual content lives inside leonjacobs-site/
 const REPO_PREFIX = "leonjacobs-site";
-
-const VALID_SECTIONS = [
-  "blogging", "writing", "building", "experimenting",
-  "designing", "showcasing", "photographing",
-];
 
 function slugify(title: string): string {
   return title
@@ -83,9 +79,9 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  if (!VALID_SECTIONS.includes(section)) {
+  if (!SECTIONS.includes(section)) {
     return NextResponse.json(
-      { error: `Invalid section. Valid: ${VALID_SECTIONS.join(", ")}` },
+      { error: `Invalid section. Valid: ${SECTIONS.join(", ")}` },
       { status: 400 }
     );
   }

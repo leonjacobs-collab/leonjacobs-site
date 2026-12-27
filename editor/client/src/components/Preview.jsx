@@ -24,6 +24,34 @@ function AsciiArtPreview({ src, cols, ramp, mode, speed, invert }) {
   );
 }
 
+/** Placeholder for components that only run on the site itself */
+const placeholder = (label) => function ComponentPreview({ src }) {
+  return (
+    <div
+      style={{
+        border: "1px dashed #3a3a3a",
+        background: "#1a1a1a",
+        padding: "24px 16px",
+        margin: "16px 0",
+        textAlign: "center",
+        fontFamily: "'Departure Mono', monospace",
+        fontSize: "11px",
+        color: "#8e8e8e",
+      }}
+    >
+      {label}
+      {src && <div style={{ fontSize: "10px", color: "#5a5a5a", marginTop: 6 }}>{src}</div>}
+    </div>
+  );
+};
+
+const COMPONENTS = {
+  AsciiArt: AsciiArtPreview,
+  EmbeddedExperiment: placeholder("EMBEDDED EXPERIMENT"),
+  ArtemisDashboard: placeholder("ARTEMIS DASHBOARD"),
+  AsciiMirror: placeholder("ASCII MIRROR"),
+};
+
 /**
  * Live MDX preview panel.
  * Compiles MDX client-side using @mdx-js/mdx and renders with React.
@@ -63,7 +91,7 @@ export default function Preview({ markdown, frontmatter }) {
         });
 
         const rendered = renderToString(
-          React.createElement(Content, { components: { AsciiArt: AsciiArtPreview } })
+          React.createElement(Content, { components: COMPONENTS })
         );
         setHtml(rendered);
         setError(null);
