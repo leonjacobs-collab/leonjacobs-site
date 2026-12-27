@@ -22,7 +22,7 @@ export function SiteNav() {
     return null;
   })();
 
-  // Shown only in the slim nav above embedded experiments (see globals.css)
+  // Hidden on small screens, where there is no room for the full path
   const currentSlug = pathname.split("/").filter(Boolean)[1];
 
   const handleSelect = useCallback(

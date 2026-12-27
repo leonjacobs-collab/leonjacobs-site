@@ -607,7 +607,7 @@ export default function ArtemisDashboard() {
       {/* ── Header ── */}
       <div style={{
         background: P.headerBg, borderBottom: `2px solid ${P.amber}`,
-        padding: '8px 14px', paddingTop: 72,   // 72px clears the fixed site nav
+        padding: '8px 14px', paddingTop: 'calc(var(--nav-h) + 8px)',   // clears the fixed site nav
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

@@ -2,7 +2,7 @@
 
 .nav {
   position: sticky;
-  top: 0;
+  top: var(--nav-h);
   z-index: 100;
   background: var(--bg);
   border-bottom: 1px solid var(--border);

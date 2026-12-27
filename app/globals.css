@@ -107,6 +107,7 @@
 :root {
   --max-width:    860px;
   --page-padding: 2rem;
+  --nav-h:        44px;
 }
 
 /* ── Motion ──────────────────────────────────────────────── */
@@ -582,18 +583,18 @@ a:hover {
 
 .site-nav {
   position: fixed;
-  top: var(--sp-4);
-  left: var(--page-padding);
-  right: var(--page-padding);
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 1000;
+  height: var(--nav-h);
+  padding: 0 var(--sp-2);
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  pointer-events: none;
-}
-
-.site-nav > * {
-  pointer-events: auto;
+  align-items: center;
+  gap: var(--sp-1);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
 }
 
 .site-nav-inner {
@@ -601,11 +602,13 @@ a:hover {
   display: flex;
   align-items: baseline;
   gap: 0;
+  min-width: 0;
+  white-space: nowrap;
 }
 
 .site-nav-trigger {
   font-family: var(--font-mono);
-  font-size: var(--text-xl);
+  font-size: var(--text-base);
   color: var(--fg-muted);
   background: none;
   border: none;
@@ -621,7 +624,7 @@ a:hover {
 
 .site-nav-slash {
   font-family: var(--font-mono);
-  font-size: var(--text-xl);
+  font-size: var(--text-base);
   color: var(--accent);
   margin: 0 1px;
   user-select: none;
@@ -629,7 +632,7 @@ a:hover {
 
 .site-nav-select {
   font-family: var(--font-mono);
-  font-size: var(--text-xl);
+  font-size: var(--text-base);
   color: var(--fg);
   background: none;
   border: 1px solid transparent;
@@ -657,6 +660,13 @@ a:hover {
   font-size: 7px;
   opacity: 0.5;
   line-height: 1;
+}
+
+.site-nav-slug {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--fg);
 }
 
 .site-nav-dropdown {
@@ -715,16 +725,11 @@ a:hover {
 }
 
 /* ── Embedded experiments ────────────────────────────────── */
-/* The nav becomes a slim strip with its own space, so it never sits on top of
-   the experiment's controls, and the site's textures stay off the frame. */
-
-.site-nav-slug {
-  display: none;
-}
+/* The frame fills everything below the nav, and the site's textures stay off it. */
 
 .embed {
   position: fixed;
-  inset: 44px 0 0;
+  inset: var(--nav-h) 0 0;
 }
 
 .embed-frame {
@@ -738,27 +743,6 @@ a:hover {
 body:has(.embed)::before,
 body:has(.embed)::after {
   display: none;
-}
-
-body:has(.embed) .site-nav {
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 44px;
-  padding: 0 var(--sp-2);
-  align-items: center;
-  pointer-events: auto;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-}
-
-body:has(.embed) :is(.site-nav-trigger, .site-nav-slash, .site-nav-select, .site-nav-slug) {
-  font-size: var(--text-base);
-}
-
-body:has(.embed) .site-nav-slug {
-  display: inline;
-  color: var(--fg);
 }
 
 /* ── Responsive ──────────────────────────────────────────── */
@@ -775,7 +759,8 @@ body:has(.embed) .site-nav-slug {
   }
 
   /* No room for the full path and the theme label side by side */
-  body:has(.embed) :is(.site-nav-slug, .theme-toggle-label) {
+  .site-nav-slug,
+  .theme-toggle-label {
     display: none;
   }
 }

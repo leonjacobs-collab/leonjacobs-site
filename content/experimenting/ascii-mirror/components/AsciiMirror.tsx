@@ -365,7 +365,7 @@ export default function AsciiMirror() {
     alignItems: 'center',
     justifyContent: 'center',
     fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace',
-    padding: '24px',
+    padding: 'calc(var(--nav-h) + 24px) 24px 24px',   // clears the fixed site nav
     gap: '20px',
     position: 'relative',
     overflow: 'hidden',
