@@ -684,6 +684,53 @@ a:hover {
   margin: 4px 12px;
 }
 
+/* ── Embedded experiments ────────────────────────────────── */
+/* The nav becomes a slim strip with its own space, so it never sits on top of
+   the experiment's controls, and the site's textures stay off the frame. */
+
+.site-nav-slug {
+  display: none;
+}
+
+.embed {
+  position: fixed;
+  inset: 44px 0 0;
+}
+
+.embed-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--bg-sunken);
+}
+
+body:has(.embed)::before,
+body:has(.embed)::after {
+  display: none;
+}
+
+body:has(.embed) .site-nav {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  padding: 0 var(--sp-2);
+  align-items: center;
+  pointer-events: auto;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+body:has(.embed) :is(.site-nav-trigger, .site-nav-slash, .site-nav-select, .site-nav-slug) {
+  font-size: var(--text-base);
+}
+
+body:has(.embed) .site-nav-slug {
+  display: inline;
+  color: var(--fg);
+}
+
 /* ── Responsive ──────────────────────────────────────────── */
 
 @media (max-width: 640px) {
@@ -691,5 +738,10 @@ a:hover {
     --page-padding: 1rem;
     --text-3xl: 2rem;
     --text-2xl: 1.5rem;
+  }
+
+  /* No room for the full path and the theme label side by side */
+  body:has(.embed) :is(.site-nav-slug, .theme-toggle-label) {
+    display: none;
   }
 }

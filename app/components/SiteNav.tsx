@@ -22,6 +22,9 @@ export function SiteNav() {
     return null;
   })();
 
+  // Shown only in the slim nav above embedded experiments (see globals.css)
+  const currentSlug = pathname.split("/").filter(Boolean)[1];
+
   const handleSelect = useCallback(
     (href: string) => {
       setOpen(false);
@@ -38,8 +41,17 @@ export function SiteNav() {
         setOpen(false);
       }
     }
+    // Clicks inside an embedded experiment never reach this document, but they
+    // do move focus into its iframe, which blurs the window.
+    function handleBlur() {
+      setOpen(false);
+    }
     document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
+    window.addEventListener("blur", handleBlur);
+    return () => {
+      document.removeEventListener("mousedown", handleClick);
+      window.removeEventListener("blur", handleBlur);
+    };
   }, [open]);
 
   // Close on Escape
@@ -80,6 +92,12 @@ export function SiteNav() {
             {open ? "▲" : "▼"}
           </span>
         </button>
+        {currentSlug && (
+          <span className="site-nav-slug">
+            <span className="site-nav-slash">/</span>
+            {currentSlug}
+          </span>
+        )}
 
         {open && (
           <ul className="site-nav-dropdown" role="listbox">

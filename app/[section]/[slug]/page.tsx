@@ -8,6 +8,7 @@ import rehypePrettyCode from "rehype-pretty-code";
 import { getPublishedPosts, getPostBySlug } from "@/lib/posts";
 import { SECTIONS } from "@/lib/sections";
 import AsciiArt from "@/app/components/AsciiArt";
+import EmbeddedExperiment from "@/app/components/EmbeddedExperiment";
 import ArtemisDashboard from "@/content/experimenting/artemis-dashboard/components/ArtemisDashboard";
 import AsciiMirror from "@/content/experimenting/ascii-mirror/components/AsciiMirror";
 
@@ -54,7 +55,7 @@ export default async function PostPage({
     rehypePlugins: [[rehypePrettyCode, { theme: "vitesse-dark", keepBackground: true }]],
   });
 
-  const mdxComponents = { AsciiArt, ArtemisDashboard, AsciiMirror };
+  const mdxComponents = { AsciiArt, ArtemisDashboard, AsciiMirror, EmbeddedExperiment };
 
   // canvas-full: render the MDX component edge-to-edge with no site chrome
   if (post.meta.layout === "canvas-full") {
