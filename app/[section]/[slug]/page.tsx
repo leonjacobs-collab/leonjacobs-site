@@ -30,6 +30,14 @@ export async function generateMetadata({
   return {
     title: post.meta.title,
     description: post.meta.description,
+    ...(post.meta.image && {
+      openGraph: {
+        title: post.meta.title,
+        description: post.meta.description,
+        images: [post.meta.image],
+      },
+      twitter: { card: "summary_large_image" },
+    }),
   };
 }
 

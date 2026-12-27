@@ -18,6 +18,8 @@ export interface PostMeta {
   tags: string[];
   draft: boolean;
   layout?: string;
+  /** 16:9 preview for section lists and shared links, as a path under public/ */
+  image?: string;
 }
 
 function isPostFile(filename: string): boolean {
@@ -65,6 +67,7 @@ export function getAllPosts(): PostMeta[] {
         tags: (data.tags as string[]) ?? [],
         draft: data.draft !== false,
         layout: (data.layout as string) ?? undefined,
+        image: (data.image as string) ?? undefined,
       });
     }
 
@@ -86,6 +89,7 @@ export function getAllPosts(): PostMeta[] {
         tags: (data.tags as string[]) ?? [],
         draft: data.draft !== false,
         layout: (data.layout as string) ?? undefined,
+        image: (data.image as string) ?? undefined,
       });
     }
   }
@@ -184,6 +188,7 @@ export function getPostBySlug(slug: string) {
       tags: (data.tags as string[]) ?? [],
       draft: data.draft !== false,
       layout: (data.layout as string) ?? undefined,
+      image: (data.image as string) ?? undefined,
     } satisfies PostMeta,
     content,
   };

@@ -224,6 +224,36 @@ a:hover {
     0 0 30px var(--accent-glow-lg);
 }
 
+/* ── Preview grid (section lists whose posts have images) ── */
+/* The newest post leads at full width; the rest sit two across. */
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+
+.preview-grid > li:first-child {
+  grid-column: 1 / -1;
+}
+
+.preview-grid .card {
+  height: 100%;
+  padding: var(--sp-3);
+  overflow: hidden;
+}
+
+.card-preview {
+  display: block;
+  width: calc(100% + 2 * var(--sp-3));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: calc(-1 * var(--sp-3)) calc(-1 * var(--sp-3)) var(--sp-3);
+  border-bottom: 1px solid var(--border);
+}
+
 /* ── Tag / badge ─────────────────────────────────────────── */
 
 .tag {
@@ -734,6 +764,10 @@ body:has(.embed) .site-nav-slug {
 /* ── Responsive ──────────────────────────────────────────── */
 
 @media (max-width: 640px) {
+  .preview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   :root {
     --page-padding: 1rem;
     --text-3xl: 2rem;

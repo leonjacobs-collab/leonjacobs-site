@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPublishedPosts } from "@/lib/posts";
@@ -36,6 +37,7 @@ export default async function SectionPage({
   if (!SECTIONS.includes(section)) notFound();
 
   const posts = getPublishedPosts().filter((p) => p.section === section);
+  const hasPreviews = posts.some((p) => p.image);
 
   return (
     <main
@@ -68,9 +70,15 @@ export default async function SectionPage({
           Nothing here yet. Check back soon.
         </p>
       ) : (
-        <ul style={{ listStyle: "none", padding: 0 }}>
-          {posts.map((post) => (
-            <li key={post.slug} style={{ marginBottom: "var(--sp-2)" }}>
+        <ul
+          className={hasPreviews ? "preview-grid" : undefined}
+          style={{ listStyle: "none", padding: 0 }}
+        >
+          {posts.map((post, i) => (
+            <li
+              key={post.slug}
+              style={hasPreviews ? undefined : { marginBottom: "var(--sp-2)" }}
+            >
               <Link
                 href={`/${post.section}/${post.slug}`}
                 className="card"
@@ -80,6 +88,21 @@ export default async function SectionPage({
                   color: "inherit",
                 }}
               >
+                {post.image && (
+                  <Image
+                    className="card-preview"
+                    src={post.image}
+                    alt=""
+                    width={1600}
+                    height={900}
+                    sizes={
+                      i === 0
+                        ? "(max-width: 860px) 100vw, 800px"
+                        : "(max-width: 640px) 100vw, 400px"
+                    }
+                    priority={i === 0}
+                  />
+                )}
                 <div
                   style={{
                     display: "flex",
@@ -106,7 +129,7 @@ export default async function SectionPage({
                   </p>
                 )}
                 {post.tags.length > 0 && (
-                  <div style={{ display: "flex", gap: "var(--sp-1)", marginTop: "var(--sp-1)" }}>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-1)", marginTop: "var(--sp-1)" }}>
                     {post.tags.map((t) => (
                       <span key={t} className="tag">{t}</span>
                     ))}

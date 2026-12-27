@@ -118,7 +118,13 @@ router.put("/:section/:slug", (req, res) => {
 
   fs.mkdirSync(targetDir, { recursive: true });
 
+  // Keep fields the editor has no input for (layout, image, theme…)
+  const currentPath = [filePath, legacyPath].find((p) => fs.existsSync(p));
+  const existing = currentPath ? parse(fs.readFileSync(currentPath, "utf-8")).data : {};
+
   const fm = {
+    ...existing,
+    ...(existing.slug && { slug: targetSlug }),
     title: frontmatter?.title || slug,
     date: frontmatter?.date || new Date().toISOString().slice(0, 10),
     description: frontmatter?.description || "",

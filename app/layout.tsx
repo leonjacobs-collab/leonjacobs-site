@@ -3,6 +3,7 @@ import "./globals.css";
 import { SiteNav } from "./components/SiteNav";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://leonmay.be"),
   title: {
     default: "Leon Jacobs",
     template: "%s — Leon Jacobs",
