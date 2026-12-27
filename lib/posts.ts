@@ -20,6 +20,8 @@ export interface PostMeta {
   layout?: string;
   /** 16:9 preview for section lists and shared links, as a path under public/ */
   image?: string;
+  /** Position among the homepage's featured pieces; 1 leads at full width */
+  featured?: number;
 }
 
 function isPostFile(filename: string): boolean {
@@ -68,6 +70,7 @@ export function getAllPosts(): PostMeta[] {
         draft: data.draft !== false,
         layout: (data.layout as string) ?? undefined,
         image: (data.image as string) ?? undefined,
+        featured: (data.featured as number) ?? undefined,
       });
     }
 
@@ -90,6 +93,7 @@ export function getAllPosts(): PostMeta[] {
         draft: data.draft !== false,
         layout: (data.layout as string) ?? undefined,
         image: (data.image as string) ?? undefined,
+        featured: (data.featured as number) ?? undefined,
       });
     }
   }
@@ -130,6 +134,13 @@ export function getAllPosts(): PostMeta[] {
 /** Get all published (non-draft) posts */
 export function getPublishedPosts(): PostMeta[] {
   return getAllPosts().filter((p) => !p.draft);
+}
+
+/** Get the homepage's featured posts, in order */
+export function getFeaturedPosts(): PostMeta[] {
+  return getPublishedPosts()
+    .filter((p) => p.featured !== undefined)
+    .sort((a, b) => a.featured! - b.featured!);
 }
 
 /** Get all unique tags from published posts */
@@ -189,6 +200,7 @@ export function getPostBySlug(slug: string) {
       draft: data.draft !== false,
       layout: (data.layout as string) ?? undefined,
       image: (data.image as string) ?? undefined,
+      featured: (data.featured as number) ?? undefined,
     } satisfies PostMeta,
     content,
   };
