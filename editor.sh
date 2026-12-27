@@ -7,8 +7,22 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 
 trap 'kill 0' EXIT
 
+# A CMS left running in the background keeps serving old code, so stop it first
+for PORT in 4445 4444; do
+  OLD="$(lsof -ti "tcp:$PORT" -sTCP:LISTEN 2>/dev/null)"
+  if [ -n "$OLD" ]; then
+    echo "Stopping an older CMS on port $PORT..."
+    kill $OLD 2>/dev/null
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+      lsof -ti "tcp:$PORT" -sTCP:LISTEN >/dev/null 2>&1 || break
+      sleep 0.3
+    done
+  fi
+done
+
 echo "Starting editor server (port 4445)..."
-(cd "$DIR/editor/server" && node index.js) &
+# --watch restarts the server when its code changes, e.g. after a git pull
+(cd "$DIR/editor/server" && node --watch index.js) &
 
 echo "Starting editor client (port 4444)..."
 (cd "$DIR/editor/client" && npx vite) &
