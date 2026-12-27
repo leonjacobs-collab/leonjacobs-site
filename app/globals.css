@@ -447,6 +447,7 @@ a:hover {
 
 .search-input {
   flex: 1;
+  min-width: 0;
   font-family: var(--font-mono);
   font-size: var(--text-lg);
   color: var(--fg);
@@ -724,6 +725,63 @@ a:hover {
   margin: 4px 12px;
 }
 
+/* ── Homepage ────────────────────────────────────────────── */
+
+.home-section {
+  margin-top: var(--sp-8);
+}
+
+.home-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--sp-2);
+}
+
+.home-section-head h2 {
+  font-size: var(--text-xl);
+}
+
+.home-section-head a {
+  font-size: var(--text-sm);
+}
+
+/* Recent posts, set like rows on a departures board */
+.board {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
+  gap: var(--sp-2);
+  align-items: baseline;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg);
+}
+
+.board-row time,
+.board-section {
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.board-row time {
+  color: var(--accent);
+}
+
+.board-row:hover {
+  background: var(--bg-raised);
+}
+
+.board-row:hover .board-title {
+  color: var(--accent);
+}
+
 /* ── Embedded experiments ────────────────────────────────── */
 /* The frame fills everything below the nav, and the site's textures stay off it. */
 
@@ -756,6 +814,15 @@ body:has(.embed)::after {
     --page-padding: 1rem;
     --text-3xl: 2rem;
     --text-2xl: 1.5rem;
+  }
+
+  .board-row {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .board-section {
+    grid-column: 2;
   }
 
   /* No room for the full path and the theme label side by side */

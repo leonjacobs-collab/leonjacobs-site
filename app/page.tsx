@@ -1,9 +1,26 @@
-import { getAllTags } from "@/lib/posts";
+import Link from "next/link";
+import { getAllTags, getFeaturedPosts, getPublishedPosts } from "@/lib/posts";
+import { PostCard } from "./components/PostCard";
 import { SearchField } from "./components/SearchField";
 import Masthead from "./components/Masthead";
 
+const LATEST_COUNT = 8;
+
+/** "2026-12-25" → "25 Dec" */
+function shortDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    timeZone: "UTC",
+  });
+}
+
 export default function Home() {
   const tags = getAllTags();
+  const featured = getFeaturedPosts();
+  const latest = getPublishedPosts()
+    .filter((p) => p.featured === undefined)
+    .slice(0, LATEST_COUNT);
 
   return (
     <main className="container" style={{ paddingTop: "var(--sp-8)", paddingBottom: "var(--sp-12)" }}>
@@ -26,7 +43,40 @@ export default function Home() {
         and arranger of letters in a satisfying order and the first of his name.
       </p>
 
-      <SearchField tags={tags} />
+      {featured.length > 0 && (
+        <ul className="preview-grid" style={{ listStyle: "none", padding: 0 }}>
+          {featured.map((post, i) => (
+            <li key={post.slug}>
+              <PostCard post={post} lead={i === 0} compact />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <section className="home-section">
+        <header className="home-section-head">
+          <h2>latest</h2>
+          <Link href="/archive">all posts &rarr;</Link>
+        </header>
+        <ol className="board">
+          {latest.map((post) => (
+            <li key={post.slug}>
+              <Link href={`/${post.section}/${post.slug}`} className="board-row">
+                <time dateTime={post.date}>{shortDate(post.date)}</time>
+                <span className="board-title">{post.title}</span>
+                <span className="board-section">{post.section}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="home-section">
+        <header className="home-section-head">
+          <h2>find something</h2>
+        </header>
+        <SearchField tags={tags} />
+      </section>
 
       <hr className="divider" />
 
