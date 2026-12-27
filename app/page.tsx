@@ -43,8 +43,10 @@ export default function Home() {
         and arranger of letters in a satisfying order and the first of his name.
       </p>
 
+      <SearchField tags={tags} />
+
       {featured.length > 0 && (
-        <ul className="preview-grid" style={{ listStyle: "none", padding: 0 }}>
+        <ul className="preview-grid home-section" style={{ listStyle: "none", padding: 0 }}>
           {featured.map((post, i) => (
             <li key={post.slug}>
               <PostCard post={post} lead={i === 0} compact />
@@ -69,13 +71,6 @@ export default function Home() {
             </li>
           ))}
         </ol>
-      </section>
-
-      <section className="home-section">
-        <header className="home-section-head">
-          <h2>find something</h2>
-        </header>
-        <SearchField tags={tags} />
       </section>
 
       <hr className="divider" />
