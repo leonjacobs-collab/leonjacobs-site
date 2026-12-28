@@ -34,5 +34,7 @@ export function VisitCounter() {
     alert(notMe ? "Your visits from this browser won't be counted." : "Your visits from this browser are counted again.");
   }, []);
 
-  return <Analytics beforeSend={(event) => (isMe() || /[?&]notme\b/.test(event.url) ? null : event)} />;
+  // /posting is only ever me, and its address can hold a link I'm about to share
+  const skip = (url: string) => isMe() || /[?&]notme\b/.test(url) || new URL(url).pathname === "/posting";
+  return <Analytics beforeSend={(event) => (skip(event.url) ? null : event)} />;
 }

@@ -3,6 +3,8 @@
 # Usage: ./editor.sh
 # Stop:  Ctrl+C (kills both)
 
+# In a function so bash has read it all before the pull can replace this file
+main() {
 DIR="$(cd "$(dirname "$0")" && pwd)"
 
 trap 'kill 0' EXIT
@@ -20,6 +22,11 @@ for PORT in 4445 4444; do
   fi
 done
 
+# Bring in posts made from the phone. Never blocks: offline or with clashing
+# local changes, the CMS simply starts with what's here.
+echo "Checking for new posts..."
+GIT_TERMINAL_PROMPT=0 git -C "$DIR" pull --ff-only --quiet 2>/dev/null || echo "  Couldn't update from GitHub; carrying on with what's on this Mac."
+
 echo "Starting editor server (port 4445)..."
 # --watch restarts the server when its code changes, e.g. after a git pull
 # --use-system-ca trusts the Mac's own certificates, which office networks rely on
@@ -35,3 +42,6 @@ echo "  Editor: http://localhost:4444"
 echo ""
 
 wait
+}
+
+main; exit
