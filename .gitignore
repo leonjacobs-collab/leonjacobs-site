@@ -45,3 +45,4 @@ next-env.d.ts
 /editor/client/dist
 /editor/client/.vite
 /editor/client/node_modules
+/editor/.traffic.json

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SiteNav } from "./components/SiteNav";
+import { VisitCounter } from "./components/VisitCounter";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://leonmay.be"),
@@ -46,6 +47,7 @@ export default function RootLayout({
       <body>
         <SiteNav />
         {children}
+        <VisitCounter />
       </body>
     </html>
   );

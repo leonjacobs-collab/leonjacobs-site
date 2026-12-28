@@ -26,6 +26,9 @@ export default function PostList() {
       <div className="topbar">
         <span className="topbar-title">leonmay.be — editor</span>
         <div style={{ display: "flex", gap: 8 }}>
+          <button className="btn-secondary" onClick={() => navigate("/traffic")}>
+            Traffic
+          </button>
           <button className="btn-secondary" onClick={() => navigate("/masthead")}>
             Masthead
           </button>
