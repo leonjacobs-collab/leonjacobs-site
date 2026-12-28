@@ -74,8 +74,8 @@ export default function Masthead() {
 
   // Determine which art to use
   const [entry, setEntry] = useState<MastheadEntry | MastheadActive>(() => {
-    // SSR: use first default (deterministic)
-    return data.defaults[0];
+    // SSR: assume the active art is still current, so the page doesn't jump
+    return data.active ?? data.defaults[0];
   });
 
   const [caption, setCaption] = useState<string | null>(null);
@@ -88,7 +88,9 @@ export default function Masthead() {
     const active = data.active;
     if (active) {
       const expired =
-        active.activeUntil && new Date(active.activeUntil).getTime() < Date.now();
+        active.activeUntil &&
+        // Through the end of that day, in the visitor's own time zone
+        new Date(`${active.activeUntil}T23:59:59`).getTime() < Date.now();
       if (!expired) {
         setEntry(active);
         setCaption(active.caption || null);

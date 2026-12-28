@@ -1,11 +1,211 @@
 {
   "active": {
-    "id": "custom",
+    "id": "new-year-2027",
     "lines": [
       {
         "spans": [
           {
-            "text": "██╗     ███████╗ ██████╗ ███╗   ██╗",
+            "text": "   ",
+            "color": null
+          },
+          {
+            "text": "·                    ·                 ",
+            "color": "light-dark(#b07a00, #ffd75e)"
+          },
+          {
+            "text": "█╗",
+            "color": "light-dark(#d81e6b, #ff5fa2)"
+          }
+        ]
+      },
+      {
+        "spans": [
+          {
+            "text": "            ",
+            "color": null
+          },
+          {
+            "text": "*                      *   ",
+            "color": "light-dark(#b07a00, #ffd75e)"
+          },
+          {
+            "text": "█╗ █║ █╗ ",
+            "color": "light-dark(#d81e6b, #ff5fa2)"
+          },
+          {
+            "text": "·",
+            "color": "light-dark(#b07a00, #ffd75e)"
+          }
+        ]
+      },
+      {
+        "spans": [
+          {
+            "text": "                               ",
+            "color": null
+          },
+          {
+            "text": "·       ",
+            "color": "light-dark(#b07a00, #ffd75e)"
+          },
+          {
+            "text": "╚█╗╚╝█╔╝",
+            "color": "light-dark(#d81e6b, #ff5fa2)"
+          }
+        ]
+      },
+      {
+        "spans": [
+          {
+            "text": "██╗     ███████╗ ██████╗ ███╗   ██╗   ",
+            "color": null
+          },
+          {
+            "text": "██╔╝",
+            "color": "light-dark(#d81e6b, #ff5fa2)"
+          },
+          {
+            "text": "█╗",
+            "color": "light-dark(#b07a00, #ffd75e)"
+          },
+          {
+            "text": "╚██╗",
+            "color": "light-dark(#d81e6b, #ff5fa2)"
+          }
+        ]
+      },
+      {
+        "spans": [
+          {
+            "text": "██║     ██╔════╝██",
+            "color": null
+          },
+          {
+            "text": "██",
+            "color": "light-dark(#fffdf6, #f6efdd)"
+          },
+          {
+            "text": "█",
+            "color": "light-dark(#2a2520, #1a1612)"
+          },
+          {
+            "text": "█",
+            "color": "light-dark(#fffdf6, #f6efdd)"
+          },
+          {
+            "text": "██╗████╗  ██║   ",
+            "color": null
+          },
+          {
+            "text": "╚═█╗",
+            "color": "light-dark(#d81e6b, #ff5fa2)"
+          },
+          {
+            "text": "╚╝",
+            "color": "light-dark(#b07a00, #ffd75e)"
+          },
+          {
+            "text": "█╔═╝",
+            "color": "light-dark(#d81e6b, #ff5fa2)"
+          }
+        ]
+      },
+      {
+        "spans": [
+          {
+            "text": "██║     █████╗  ██",
+            "color": null
+          },
+          {
+            "text": "██",
+            "color": "light-dark(#fffdf6, #f6efdd)"
+          },
+          {
+            "text": "█",
+            "color": "light-dark(#2a2520, #1a1612)"
+          },
+          {
+            "text": "█",
+            "color": "light-dark(#fffdf6, #f6efdd)"
+          },
+          {
+            "text": "██║██╔██╗ ██║    ",
+            "color": null
+          },
+          {
+            "text": "█╔╝█╗╚█╗",
+            "color": "light-dark(#d81e6b, #ff5fa2)"
+          }
+        ]
+      },
+      {
+        "spans": [
+          {
+            "text": "██║     ██╔══╝  ██",
+            "color": null
+          },
+          {
+            "text": "████",
+            "color": "light-dark(#fffdf6, #f6efdd)"
+          },
+          {
+            "text": "██║██║╚██╗██║    ",
+            "color": null
+          },
+          {
+            "text": "╚╝ █║ ╚╝",
+            "color": "light-dark(#d81e6b, #ff5fa2)"
+          }
+        ]
+      },
+      {
+        "spans": [
+          {
+            "text": "███████╗███████╗╚██████╔╝██║ ╚████║   ",
+            "color": null
+          },
+          {
+            "text": "·   ",
+            "color": "light-dark(#b07a00, #ffd75e)"
+          },
+          {
+            "text": "╚╝",
+            "color": "light-dark(#d81e6b, #ff5fa2)"
+          }
+        ]
+      },
+      {
+        "spans": [
+          {
+            "text": "╚══════╝╚══════╝ ╚═════╝ ╚═╝  ╚═══╝            ",
+            "color": null
+          },
+          {
+            "text": "*",
+            "color": "light-dark(#b07a00, #ffd75e)"
+          }
+        ]
+      },
+      {
+        "spans": [
+          {
+            "text": "  ",
+            "color": null
+          },
+          {
+            "text": "·  ",
+            "color": "light-dark(#b07a00, #ffd75e)"
+          },
+          {
+            "text": "██╗ █████╗  ██████╗  ",
+            "color": null
+          },
+          {
+            "text": "█╗ █╗  ",
+            "color": "light-dark(#1f7fb8, #5fc8f0)"
+          },
+          {
+            "text": "██████╗ ███████╗",
             "color": null
           }
         ]
@@ -13,7 +213,15 @@
       {
         "spans": [
           {
-            "text": "██║     ██╔════╝██╔═══██╗████╗  ██║",
+            "text": "     ██║██╔══██╗██╔════╝",
+            "color": null
+          },
+          {
+            "text": "█╗╚██╔╝█╗",
+            "color": "light-dark(#1f7fb8, #5fc8f0)"
+          },
+          {
+            "text": "██╔══██╗██╔════╝",
             "color": null
           }
         ]
@@ -21,7 +229,31 @@
       {
         "spans": [
           {
-            "text": "██║     █████╗  ██║   ██║██╔██╗ ██║",
+            "text": "   ",
+            "color": null
+          },
+          {
+            "text": "* ",
+            "color": "light-dark(#b07a00, #ffd75e)"
+          },
+          {
+            "text": "██║███████║██║     ",
+            "color": null
+          },
+          {
+            "text": "╚██",
+            "color": "light-dark(#1f7fb8, #5fc8f0)"
+          },
+          {
+            "text": "██",
+            "color": "light-dark(#b07a00, #ffd75e)"
+          },
+          {
+            "text": "██╔╝",
+            "color": "light-dark(#1f7fb8, #5fc8f0)"
+          },
+          {
+            "text": "██████╔╝███████╗",
             "color": null
           }
         ]
@@ -29,7 +261,15 @@
       {
         "spans": [
           {
-            "text": "██║     ██╔══╝  ██║   ██║██║╚██╗██║",
+            "text": "██   ██║██╔══██║██║     ",
+            "color": null
+          },
+          {
+            "text": "█╔═██╔═█╗",
+            "color": "light-dark(#1f7fb8, #5fc8f0)"
+          },
+          {
+            "text": "██╔══██╗╚════██║",
             "color": null
           }
         ]
@@ -37,7 +277,15 @@
       {
         "spans": [
           {
-            "text": "███████╗███████╗╚██████╔╝██║ ╚████║",
+            "text": "╚█████╔╝██║  ██║╚██████╗",
+            "color": null
+          },
+          {
+            "text": "╚╝█╔═█╗╚╝",
+            "color": "light-dark(#1f7fb8, #5fc8f0)"
+          },
+          {
+            "text": "██████╔╝███████║",
             "color": null
           }
         ]
@@ -45,61 +293,22 @@
       {
         "spans": [
           {
-            "text": "╚══════╝╚══════╝ ╚═════╝ ╚═╝  ╚═══╝",
+            "text": " ╚════╝ ╚═╝  ╚═╝ ╚═════╝  ",
             "color": null
-          }
-        ]
-      },
-      {
-        "spans": [
+          },
           {
-            "text": "     ██╗ █████╗  ██████╗ ██████╗ ██████╗ ███████╗",
-            "color": null
-          }
-        ]
-      },
-      {
-        "spans": [
+            "text": "╚╝ ╚╝  ",
+            "color": "light-dark(#1f7fb8, #5fc8f0)"
+          },
           {
-            "text": "     ██║██╔══██╗██╔════╝██╔═══██╗██╔══██╗██╔════╝",
-            "color": null
-          }
-        ]
-      },
-      {
-        "spans": [
-          {
-            "text": "     ██║███████║██║     ██║ · ██║██████╔╝███████╗",
-            "color": null
-          }
-        ]
-      },
-      {
-        "spans": [
-          {
-            "text": "██   ██║██╔══██║██║     ██║   ██║██╔══██╗╚════██║",
-            "color": null
-          }
-        ]
-      },
-      {
-        "spans": [
-          {
-            "text": "╚█████╔╝██║  ██║╚██████╗╚█████╔╝██████╔╝███████║",
-            "color": null
-          }
-        ]
-      },
-      {
-        "spans": [
-          {
-            "text": " ╚════╝ ╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝",
+            "text": "╚═════╝ ╚══════╝",
             "color": null
           }
         ]
       }
     ],
-    "caption": ""
+    "caption": "happy new year · 2027",
+    "activeUntil": "2027-01-06"
   },
   "defaults": [
     {

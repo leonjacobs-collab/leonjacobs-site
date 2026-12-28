@@ -34,13 +34,20 @@ function easeOutCubic(t) {
 
 /* ── helpers ────────────────────────────────────────────── */
 
-/** Convert raw text + colour regions → MastheadLine[] */
-function textToLines(text, colorRegions = []) {
+/**
+ * Convert raw text + colour regions → MastheadLine[].
+ * A row whose text hasn't changed keeps its original per-character colours.
+ */
+function textToLines(text, colorRegions = [], originalLines = []) {
   const rawLines = text.split("\n");
   return rawLines.map((line, i) => {
     const region = colorRegions.find(
       (r) => i >= r.startLine && i <= r.endLine
     );
+    const original = originalLines[i];
+    if (!region && original && original.spans.map((s) => s.text).join("") === line) {
+      return original;
+    }
     return {
       spans: [{ text: line, color: region ? region.color : null }],
     };
@@ -60,7 +67,8 @@ function linesToRegions(lines) {
   let current = null;
 
   lines.forEach((line, i) => {
-    const color = line.spans[0]?.color;
+    // Rows with several colours aren't regions; textToLines keeps them as they are
+    const color = line.spans.length === 1 ? line.spans[0].color : null;
     if (color) {
       if (current && current.color === color && current.endLine === i - 1) {
         current.endLine = i;
@@ -85,6 +93,7 @@ export default function MastheadEditor() {
   const [mastheadData, setMastheadData] = useState(null);
   const [mode, setMode] = useState("default"); // 'default' | 'custom'
   const [artText, setArtText] = useState("");
+  const [originalLines, setOriginalLines] = useState([]);
   const [colorRegions, setColorRegions] = useState([]); // [{ startLine, endLine, color }]
   const [caption, setCaption] = useState("");
   const [captionLink, setCaptionLink] = useState("");
@@ -113,6 +122,7 @@ export default function MastheadEditor() {
           setMode("custom");
           setArtText(linesToText(data.active.lines));
           setColorRegions(linesToRegions(data.active.lines));
+          setOriginalLines(data.active.lines);
           setCaption(data.active.caption || "");
           setCaptionLink(data.active.captionLink || "");
           setActiveUntil(data.active.activeUntil || "");
@@ -129,7 +139,7 @@ export default function MastheadEditor() {
 
   // Build JSON from current state
   const buildData = useCallback(() => {
-    const lines = textToLines(artText, colorRegions);
+    const lines = textToLines(artText, colorRegions, originalLines);
     const base = mastheadData || { defaults: [], active: null };
 
     if (mode === "default") {
@@ -146,7 +156,7 @@ export default function MastheadEditor() {
         activeUntil: activeUntil || undefined,
       },
     };
-  }, [mastheadData, mode, artText, colorRegions, caption, captionLink, activeUntil]);
+  }, [mastheadData, mode, artText, colorRegions, originalLines, caption, captionLink, activeUntil]);
 
   // Save (write to disk, no git)
   const handleSave = useCallback(async () => {
@@ -192,6 +202,7 @@ export default function MastheadEditor() {
   const handleGenerateBase = useCallback(() => {
     setArtText(CANONICAL_ART);
     setColorRegions([]);
+    setOriginalLines([]);
   }, []);
 
   // Paint colour to line range
@@ -217,7 +228,7 @@ export default function MastheadEditor() {
   }, []);
 
   // Preview lines for the live preview
-  const previewLines = textToLines(artText, colorRegions);
+  const previewLines = textToLines(artText, colorRegions, originalLines);
 
   if (loading) {
     return (
@@ -630,6 +641,7 @@ function ScramblePreview({ lines, caption, captionLink }) {
           letterSpacing: 0,
           whiteSpace: "pre",
           margin: 0,
+          colorScheme: "dark", // designs carry light-dark() colours
         }}
       >
         {grid.map((row, ri) => (
