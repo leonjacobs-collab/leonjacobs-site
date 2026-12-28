@@ -22,7 +22,10 @@ done
 
 echo "Starting editor server (port 4445)..."
 # --watch restarts the server when its code changes, e.g. after a git pull
-(cd "$DIR/editor/server" && node --watch index.js) &
+# --use-system-ca trusts the Mac's own certificates, which office networks rely on
+CA_FLAG=""
+node --use-system-ca -e "" 2>/dev/null && CA_FLAG="--use-system-ca"
+(cd "$DIR/editor/server" && node $CA_FLAG --watch index.js) &
 
 echo "Starting editor client (port 4444)..."
 (cd "$DIR/editor/client" && npx vite) &

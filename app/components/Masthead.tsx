@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
-import mastheadData from "@/content/masthead.json";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { pickMasthead, today } from "@/lib/pickMasthead";
 
 /* ── types ──────────────────────────────────────────────── */
 
@@ -14,20 +14,22 @@ interface MastheadLine {
   spans: MastheadSpan[];
 }
 
-interface MastheadEntry {
+export interface MastheadDesign {
   id: string;
   lines: MastheadLine[];
-}
-
-interface MastheadActive extends MastheadEntry {
-  caption: string;
+  caption?: string;
   captionLink?: string;
-  activeUntil?: string;
+  on?: boolean;
+  from?: string;
+  until?: string;
 }
 
-interface MastheadJSON {
-  active: MastheadActive | null;
-  defaults: MastheadEntry[];
+interface MastheadProps {
+  base: MastheadDesign;
+  /** Designs that are switched on and haven't ended */
+  designs: MastheadDesign[];
+  /** The day the page was built, so the server and the first client render agree */
+  builtOn: string;
 }
 
 /* ── constants ──────────────────────────────────────────── */
@@ -69,43 +71,18 @@ function flattenLines(lines: MastheadLine[], defaultColor: string): CharCell[][]
 
 /* ── component ──────────────────────────────────────────── */
 
-export default function Masthead() {
-  const data = mastheadData as MastheadJSON;
+const neverChanges = () => () => {};
 
-  // Determine which art to use
-  const [entry, setEntry] = useState<MastheadEntry | MastheadActive>(() => {
-    // SSR: assume the active art is still current, so the page doesn't jump
-    return data.active ?? data.defaults[0];
-  });
+export default function Masthead({ base, designs, builtOn }: MastheadProps) {
+  // The page is built ahead of time, so the visitor's own date has the last word
+  const day = useSyncExternalStore(neverChanges, () => today(), () => builtOn);
+  const design = pickMasthead(designs, day) ?? base;
+  return <MastheadArt key={design.id} design={design} />;
+}
 
-  const [caption, setCaption] = useState<string | null>(null);
-  const [captionLink, setCaptionLink] = useState<string | undefined>(undefined);
+function MastheadArt({ design }: { design: MastheadDesign }) {
+  const { lines, caption, captionLink } = design;
   const [captionVisible, setCaptionVisible] = useState(false);
-  const [animKey, setAnimKey] = useState(0);
-
-  // Client-side: resolve active vs random default
-  useEffect(() => {
-    const active = data.active;
-    if (active) {
-      const expired =
-        active.activeUntil &&
-        // Through the end of that day, in the visitor's own time zone
-        new Date(`${active.activeUntil}T23:59:59`).getTime() < Date.now();
-      if (!expired) {
-        setEntry(active);
-        setCaption(active.caption || null);
-        setCaptionLink(active.captionLink);
-        setAnimKey((k) => k + 1);
-        return;
-      }
-    }
-    // Pick random default
-    const idx = Math.floor(Math.random() * data.defaults.length);
-    setEntry(data.defaults[idx]);
-    setCaption(null);
-    setCaptionLink(undefined);
-    setAnimKey((k) => k + 1);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div
@@ -117,8 +94,7 @@ export default function Masthead() {
       }}
     >
       <ScrambleArt
-        key={animKey}
-        lines={entry.lines}
+        lines={lines}
         onComplete={() => {
           if (caption) {
             setTimeout(() => setCaptionVisible(true), CAPTION_FADE_DELAY);
@@ -193,16 +169,16 @@ function ScrambleArt({ lines, onComplete }: ScrambleArtProps) {
     return lines.map((line) => {
       const c: string[] = [];
       for (const span of line.spans) {
-        for (const _ch of span.text) {
-          c.push("var(--bg)");
-        }
+        c.push(...Array.from(span.text, () => "var(--bg)"));
       }
       return c;
     });
   });
 
   const onCompleteRef = useRef(onComplete);
-  onCompleteRef.current = onComplete;
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  });
 
   useEffect(() => {
     // Build target grid

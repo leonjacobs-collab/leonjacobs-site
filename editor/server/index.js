@@ -14,7 +14,7 @@ const app = express();
 const PORT = 4445; // API server; Vite client runs on 4444
 
 app.use(cors({ origin: "http://localhost:4444" }));
-app.use(express.json());
+app.use(express.json({ limit: "5mb" }));
 
 // Serve the site's public/ directory so uploaded images are visible in the editor preview
 app.use("/images", express.static(path.join(SITE_ROOT, "public", "images")));

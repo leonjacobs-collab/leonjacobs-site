@@ -1,0 +1,114 @@
+/* Masthead studio */
+.mh-body {
+  --mh-large: clamp(8px, 1.45vw, 16px);
+  --mh-medium: 11px;
+  --mh-thumb: 7.6px;
+  flex: 1;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--sp-2) var(--sp-2) var(--sp-8);
+}
+.mh-body [hidden] { display: none; }
+.mh-section { margin-bottom: var(--sp-4); }
+.mh-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-1);
+}
+.mh-head h2 { font-size: var(--text-lg); font-weight: normal; }
+.mh-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-1); }
+.mh-grow { flex: 1; min-width: 220px; }
+.mh-hint { font-size: var(--text-sm); color: var(--ash); margin: var(--sp-1) 0; }
+.topbar .mh-hint { margin: 0; }
+.mh-load { padding: var(--sp-2); }
+.mh-error, .mh-warning { font-size: var(--text-sm); margin: var(--sp-1) 0; }
+.mh-error { color: #ff8a80; }
+.mh-warning { color: var(--amber); }
+
+.mh-link {
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--cement);
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mh-link:hover { color: var(--amber); }
+
+.mh-tabs { display: flex; border: 1px solid var(--smoke); }
+.mh-tabs button {
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--cement);
+  background: none;
+  border: 0;
+  padding: 5px 14px;
+  cursor: pointer;
+}
+.mh-tabs button[aria-pressed="true"] { background: var(--smoke); color: var(--enamel); }
+.mh-body :focus-visible, .topbar :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+.mh-input {
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--enamel);
+  background: var(--carbon);
+  border: 1px solid var(--smoke);
+  padding: 7px 10px;
+  color-scheme: dark;
+}
+.mh-textarea { width: 100%; line-height: 1.1; white-space: pre; resize: vertical; margin-bottom: var(--sp-1); }
+
+/* The art, on the site's own two backgrounds */
+.mh-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--sp-3) var(--sp-1);
+  overflow-x: auto;
+}
+.mh-art-dark { background: #1a1612; color: #f97316; }
+.mh-art-light { background: #f5f0eb; color: #d45d00; }
+.mh-art pre { font-family: var(--font-mono); line-height: 1.1; user-select: none; }
+.mh-caption { font-size: 11px; letter-spacing: 0.05em; margin-top: var(--sp-1); opacity: 0.75; }
+.mh-art-dark .mh-caption { color: #a39c92; }
+.mh-art-light .mh-caption { color: #6b6259; }
+
+.mh-cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0;
+}
+.mh-card { display: flex; flex-direction: column; gap: 6px; }
+.mh-card .mh-art { height: 190px; justify-content: center; padding: var(--sp-1) 4px; margin-bottom: 4px; }
+.mh-card h3 { font-size: var(--text-base); font-weight: normal; }
+.mh-card > p { font-size: var(--text-sm); color: var(--cement); }
+.mh-card > .btn-primary { margin-top: auto; }
+.mh-card .btn-secondary { padding: 5px 12px; }
+.mh-card > .mh-status-live { color: var(--green); }
+.mh-card > .mh-status-scheduled { color: var(--amber); }
+.mh-card > .mh-status-off { color: var(--ash); }
+
+.mh-tools { margin-bottom: var(--sp-1); }
+.mh-swatches { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.mh-swatch { width: 26px; height: 26px; border: 2px solid var(--soot); outline: 1px solid var(--smoke); cursor: pointer; }
+.mh-swatch[aria-pressed="true"] { outline: 2px solid var(--enamel); }
+.mh-custom { display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--cement); margin-left: 6px; }
+.mh-custom input { width: 34px; height: 26px; padding: 0; border: 1px solid var(--smoke); background: none; }
+
+.mh-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--sp-2); margin: var(--sp-2) 0; }
+.mh-fields label, .mh-when .mh-row label { display: flex; flex-direction: column; gap: 4px; font-size: var(--text-sm); color: var(--cement); }
+.mh-when { border: 0; display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); }
+.mh-when legend { margin-bottom: 6px; color: var(--cement); }
+.mh-when input[type="radio"] { accent-color: var(--amber); }
+.mh-when .mh-row { align-items: flex-end; margin-top: 6px; }

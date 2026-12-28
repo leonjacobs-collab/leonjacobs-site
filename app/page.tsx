@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { getAllTags, getFeaturedPosts, getPublishedPosts } from "@/lib/posts";
+import mastheads from "@/content/masthead.json";
+import { today } from "@/lib/pickMasthead";
 import { PostCard } from "./components/PostCard";
 import { SearchField } from "./components/SearchField";
 import Masthead from "./components/Masthead";
@@ -17,6 +19,7 @@ function shortDate(iso: string): string {
 
 export default function Home() {
   const tags = getAllTags();
+  const builtOn = today("Europe/Brussels");
   const featured = getFeaturedPosts();
   const latest = getPublishedPosts()
     .filter((p) => p.featured === undefined)
@@ -24,7 +27,11 @@ export default function Home() {
 
   return (
     <main className="container" style={{ paddingTop: "var(--sp-8)", paddingBottom: "var(--sp-12)" }}>
-      <Masthead />
+      <Masthead
+        base={mastheads.base}
+        designs={mastheads.designs.filter((d) => d.on && (!d.until || d.until >= builtOn))}
+        builtOn={builtOn}
+      />
 
       <p
         style={{
