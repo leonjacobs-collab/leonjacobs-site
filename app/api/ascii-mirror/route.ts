@@ -32,7 +32,9 @@ export async function POST(req: NextRequest) {
     },
     body: JSON.stringify({
       model: "claude-haiku-5-5",
-      max_tokens: 1024,
+      thinking: { type: "disabled" }, // a word list needs no reasoning
+      output_config: { effort: "low" },
+      max_tokens: 2048,
       messages: [
         {
           role: "user",
@@ -51,11 +53,19 @@ export async function POST(req: NextRequest) {
   }
 
   const data = await res.json();
-  const text = data.content?.[0]?.text ?? "";
+  // The reply can open with a thinking block, so pick out the text
+  const text = ((data.content ?? []) as { type: string; text?: string }[])
+    .filter((block) => block.type === "text")
+    .map((block) => block.text ?? "")
+    .join(" ");
   const words = text
     .replace(/[^a-zA-Z\s]/g, "")
     .split(/\s+/)
     .filter((w: string) => w.length > 0);
+
+  if (words.length === 0) {
+    return NextResponse.json({ error: "No words came back, try again" }, { status: 502 });
+  }
 
   return NextResponse.json({ words });
 }
