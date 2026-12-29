@@ -238,6 +238,13 @@ a:hover {
   grid-column: 1 / -1;
 }
 
+/* With four cards, the three under the lead share one row instead of leaving a gap */
+@media (min-width: 641px) {
+  .preview-grid:has(> li:nth-child(4):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .preview-grid .card {
   height: 100%;
   padding: var(--sp-3);
