@@ -8,6 +8,7 @@ import postsRouter from "./routes/posts.js";
 import mediaRouter from "./routes/media.js";
 import gitRouter from "./routes/git.js";
 import mastheadRouter from "./routes/masthead.js";
+import homeRouter from "./routes/home.js";
 import trafficRouter from "./routes/traffic.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -25,6 +26,7 @@ app.use("/api/posts", postsRouter);
 app.use("/api/media", mediaRouter);
 app.use("/api/git", gitRouter);
 app.use("/api/masthead", mastheadRouter);
+app.use("/api/home", homeRouter);
 app.use("/api/traffic", trafficRouter);
 
 app.listen(PORT, () => {

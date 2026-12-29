@@ -1,62 +1,30 @@
 import { Router } from "express";
 import fs from "node:fs";
 import path from "node:path";
-import { SECTIONS, LEGACY_POSTS_DIR, contentDir, trashDir } from "../utils/paths.js";
+import { contentDir, trashDir } from "../utils/paths.js";
 import { parse, serialize, slugify } from "../utils/frontmatter.js";
+import { findPost, listPosts } from "../utils/posts.js";
+import { nextPlace } from "../utils/featured.js";
+import { savePicture } from "../utils/pictures.js";
 
 const router = Router();
 
-/** Summarise one post file for the list view */
-function summarise(filePath, slug, section) {
-  const { data } = parse(fs.readFileSync(filePath, "utf-8"));
-  return {
-    slug,
-    section: data.section || section,
-    title: data.title || slug,
-    date: data.date || "",
-    description: data.description || "",
-    tags: data.tags || [],
-    draft: data.draft !== false,
-    code: data.code || slug.slice(0, 3).toUpperCase(),
-  };
-}
-
-/** List every post in a directory: flat {slug}.mdx files and {slug}/index.mdx folders */
-function scanDir(dir, section) {
-  if (!fs.existsSync(dir)) return [];
-  const posts = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.isFile() && entry.name.endsWith(".mdx")) {
-      posts.push(summarise(path.join(dir, entry.name), entry.name.replace(/\.mdx$/, ""), section));
-    } else if (entry.isDirectory()) {
-      const index = path.join(dir, entry.name, "index.mdx");
-      const hasFlatFile = fs.existsSync(path.join(dir, `${entry.name}.mdx`));
-      if (fs.existsSync(index) && !hasFlatFile) posts.push(summarise(index, entry.name, section));
-    }
-  }
-  return posts;
-}
-
 /**
- * Find a post on disk. Returns null, or:
- *   file    path of the .mdx file
- *   folder  path of the post's folder, for folder-based posts
- *   hasCode true when that folder holds more than index.mdx. The site imports
- *           those files by path, so moving or deleting the folder breaks the build.
+ * The fields that decide how a post appears on the homepage.
+ *   featured  true puts it last in line, or leaves it in place if it has one; false takes it off
+ *   picture   a new card picture as a JPEG data URL, or null to remove the one it has
+ * Either can be left out, which leaves that field as it was.
  */
-function findPost(section, slug) {
-  const flat = [
-    path.join(contentDir(section), `${slug}.mdx`),
-    path.join(LEGACY_POSTS_DIR, `${slug}.mdx`),
-  ].find((p) => fs.existsSync(p));
-  if (flat) return { file: flat, folder: null, hasCode: false };
-
-  const folder = path.join(contentDir(section), slug);
-  const index = path.join(folder, "index.mdx");
-  if (!fs.existsSync(index)) return null;
-  const hasCode = fs.readdirSync(folder).some((f) => f !== "index.mdx" && !f.startsWith("."));
-  return { file: index, folder, hasCode };
+function applyCard(fm, { featured, picture }, section, slug) {
+  if (featured === true) fm.featured ??= nextPlace();
+  if (featured === false) delete fm.featured;
+  if (picture !== undefined) {
+    const image = savePicture(section, slug, picture, fm.image);
+    if (image) fm.image = image;
+    else delete fm.image;
+  }
 }
+const card = (fm) => ({ featured: fm.featured ?? null, image: fm.image || "" });
 
 /**
  * GET /api/posts?section=writing
@@ -64,19 +32,7 @@ function findPost(section, slug) {
  */
 router.get("/", (req, res) => {
   const filter = req.query.section;
-  let posts = [];
-
-  for (const section of SECTIONS) {
-    posts.push(...scanDir(contentDir(section), section));
-  }
-  // Also scan legacy content/posts/ directory
-  posts.push(...scanDir(LEGACY_POSTS_DIR, "writing"));
-
-  if (filter) {
-    posts = posts.filter((p) => p.section === filter);
-  }
-
-  posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  const posts = listPosts().filter((p) => !filter || p.section === filter);
   res.json(posts);
 });
 
@@ -121,8 +77,14 @@ router.post("/", (req, res) => {
     code: code || slug.slice(0, 3).toUpperCase(),
   };
 
+  try {
+    applyCard(frontmatter, req.body, section, slug);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
+
   fs.writeFileSync(filePath, serialize(frontmatter, body), "utf-8");
-  res.status(201).json({ slug, section, path: filePath });
+  res.status(201).json({ slug, section, path: filePath, ...card(frontmatter) });
 });
 
 /**
@@ -154,7 +116,7 @@ router.put("/:section/:slug", (req, res) => {
     ? path.join(contentDir(targetSection), targetSlug, "index.mdx")
     : path.join(contentDir(targetSection), `${targetSlug}.mdx`);
 
-  // Keep fields the editor has no input for (layout, image, theme…)
+  // Keep fields the editor has no input for (layout, theme…)
   const existing = parse(fs.readFileSync(post.file, "utf-8")).data;
 
   const fm = {
@@ -169,13 +131,19 @@ router.put("/:section/:slug", (req, res) => {
     code: frontmatter?.code || targetSlug.slice(0, 3).toUpperCase(),
   };
 
+  try {
+    applyCard(fm, frontmatter || {}, targetSection, targetSlug);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
+
   fs.mkdirSync(path.dirname(targetPath), { recursive: true });
   fs.writeFileSync(targetPath, serialize(fm, body || ""), "utf-8");
 
   // If the post moved, remove the old copy
   if (targetPath !== post.file) fs.rmSync(post.folder || post.file, { recursive: true });
 
-  res.json({ slug: targetSlug, section: fm.section, path: targetPath });
+  res.json({ slug: targetSlug, section: fm.section, path: targetPath, ...card(fm) });
 });
 
 /**

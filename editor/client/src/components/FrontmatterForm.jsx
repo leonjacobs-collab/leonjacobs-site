@@ -1,11 +1,13 @@
 import { useState } from "react";
+import PicturePicker from "./PicturePicker.jsx";
 import SECTIONS from "../../../../lib/sections.json";
 
 function slugify(title) {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
-export default function FrontmatterForm({ data, onChange }) {
+export default function FrontmatterForm({ data, onChange, body }) {
+  const [choosing, setChoosing] = useState(false);
   const [tagInput, setTagInput] = useState("");
 
   function update(key, value) {
@@ -36,6 +38,9 @@ export default function FrontmatterForm({ data, onChange }) {
   function removeTag(tag) {
     update("tags", (data.tags || []).filter((t) => t !== tag));
   }
+
+  // `picture` is one chosen since the last save (null: removed); `image` is the saved one
+  const picture = data.picture === undefined ? data.image : data.picture;
 
   return (
     <div style={styles.grid}>
@@ -132,6 +137,47 @@ export default function FrontmatterForm({ data, onChange }) {
           {data.draft ? "DRAFT" : "LIVE"}
         </button>
       </div>
+
+      <div className="field" style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+        <label id="featured-label" style={{ margin: 0 }}>Featured</label>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={Boolean(data.featured)}
+          aria-labelledby="featured-label"
+          title={data.featured ? "Shown at the top of the homepage" : "Not at the top of the homepage"}
+          onClick={() => update("featured", !data.featured)}
+          style={{
+            ...styles.toggle,
+            background: data.featured ? "var(--green)" : "var(--ash)",
+          }}
+        >
+          {data.featured ? "ON" : "OFF"}
+        </button>
+      </div>
+
+      <div className="field" style={{ gridColumn: "span 2", flexDirection: "row", alignItems: "center", gap: 10 }}>
+        <label style={{ margin: 0 }}>Card picture</label>
+        {picture && <img src={picture} alt="The card picture" style={styles.picture} />}
+        <button type="button" className="btn-secondary" style={styles.small} onClick={() => setChoosing(true)}>
+          {picture ? "Change" : "Choose"}
+        </button>
+        {picture && (
+          <button type="button" className="btn-secondary" style={styles.small} onClick={() => update("picture", null)}>
+            Remove
+          </button>
+        )}
+      </div>
+
+      {choosing && (
+        <PicturePicker
+          section={data.section || "writing"}
+          slug={data.slug || ""}
+          body={body}
+          onChoose={(picture) => { update("picture", picture); setChoosing(false); }}
+          onClose={() => setChoosing(false)}
+        />
+      )}
     </div>
   );
 }
@@ -152,6 +198,8 @@ const styles = {
     borderBottom: "1px solid var(--smoke)",
     paddingBottom: 4,
   },
+  picture: { height: 36, aspectRatio: "16 / 9", objectFit: "cover", border: "1px solid var(--smoke)" },
+  small: { padding: "4px 12px" },
   toggle: {
     fontFamily: "var(--font-mono)",
     fontSize: "var(--text-xs)",
