@@ -18,6 +18,8 @@ const DEFAULT_FM = {
   description: "",
   draft: true,
   code: "",
+  featured: false,
+  image: "",
 };
 
 /** Throw the server's own message when a request was refused */
@@ -59,6 +61,8 @@ export default function EditorPage() {
           description: data.frontmatter.description || "",
           draft: data.frontmatter.draft !== false,
           code: data.frontmatter.code || slug.slice(0, 3).toUpperCase(),
+          featured: Boolean(data.frontmatter.featured),
+          image: data.frontmatter.image || "",
         });
         setBody(data.body || "");
       })
@@ -67,6 +71,7 @@ export default function EditorPage() {
 
   // Keep the address in step when a save renames, moves or creates a post
   const followPost = useCallback((post) => {
+    setFrontmatter((fm) => ({ ...fm, image: post.image, picture: undefined }));
     if (post.section !== section || post.slug !== slug) {
       navigate(`/edit/${post.section}/${post.slug}`, { replace: true });
     }
@@ -92,6 +97,8 @@ export default function EditorPage() {
             description: fm.description,
             draft: fm.draft,
             code: fm.code,
+            featured: fm.featured,
+            picture: fm.picture,
             body,
           }),
         });
@@ -270,7 +277,7 @@ export default function EditorPage() {
       )}
 
       {/* Frontmatter form */}
-      <FrontmatterForm data={frontmatter} onChange={setFrontmatter} />
+      <FrontmatterForm data={frontmatter} onChange={setFrontmatter} body={body} />
 
       {/* Editor + Preview split */}
       <div style={styles.split}>
