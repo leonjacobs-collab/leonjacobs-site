@@ -1,7 +1,7 @@
 #!/bin/bash
-# Launch editor server + client
+# Launch the CMS (server + client) and the site it previews
 # Usage: ./editor.sh
-# Stop:  Ctrl+C (kills both)
+# Stop:  Ctrl+C (stops all three)
 
 # In a function so bash has read it all before the pull can replace this file
 main() {
@@ -27,6 +27,8 @@ done
 echo "Checking for new posts..."
 GIT_TERMINAL_PROMPT=0 git -C "$DIR" pull --ff-only --quiet 2>/dev/null || echo "  Couldn't update from GitHub; carrying on with what's on this Mac."
 
+"$DIR/scripts/install-missing.sh" editor editor/client
+
 echo "Starting editor server (port 4445)..."
 # --watch restarts the server when its code changes, e.g. after a git pull
 # --use-system-ca trusts the Mac's own certificates, which office networks rely on
@@ -37,8 +39,21 @@ node --use-system-ca -e "" 2>/dev/null && CA_FLAG="--use-system-ca"
 echo "Starting editor client (port 4444)..."
 (cd "$DIR/editor/client" && npx vite) &
 
+# Preview needs the site. Leave it alone if it's already running, or if leon-up is starting it
+STARTED_WITH_SITE=""
+P=$PPID
+while [ -n "$P" ] && [ "$P" -gt 1 ]; do
+  case "$(ps -o command= -p "$P" 2>/dev/null)" in *concurrently*|*/.bin/conc\ *) STARTED_WITH_SITE=1; break ;; esac
+  P="$(ps -o ppid= -p "$P" 2>/dev/null | tr -d ' ')"
+done
+if [ -z "$STARTED_WITH_SITE" ] && ! (exec 3<>/dev/tcp/127.0.0.1/3000) 2>/dev/null; then
+  echo "Starting the site (port 3000)..."
+  (cd "$DIR" && npm run dev) &
+fi
+
 echo ""
 echo "  Editor: http://localhost:4444"
+echo "  Site:   http://localhost:3000"
 echo ""
 
 wait

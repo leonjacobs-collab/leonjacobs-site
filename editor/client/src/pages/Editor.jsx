@@ -18,6 +18,8 @@ const DEFAULT_FM = {
   description: "",
   draft: true,
   code: "",
+  featured: false,
+  image: "",
 };
 
 /** Throw the server's own message when a request was refused */
@@ -36,7 +38,7 @@ export default function EditorPage() {
   const [body, setBody] = useState("");
   const [saving, setSaving] = useState(false);
   const [publishing, setPublishing] = useState(false);
-  const [publishResult, setPublishResult] = useState(null); // null | "success" | { error: string }
+  const [publishResult, setPublishResult] = useState(null); // null | "success" | { error: string, publish?: true }
   const [mediaOpen, setMediaOpen] = useState(false);
   const [deleteModal, setDeleteModal] = useState(false);
   const [asciiModal, setAsciiModal] = useState(null);
@@ -59,6 +61,8 @@ export default function EditorPage() {
           description: data.frontmatter.description || "",
           draft: data.frontmatter.draft !== false,
           code: data.frontmatter.code || slug.slice(0, 3).toUpperCase(),
+          featured: Boolean(data.frontmatter.featured),
+          image: data.frontmatter.image || "",
         });
         setBody(data.body || "");
       })
@@ -67,17 +71,19 @@ export default function EditorPage() {
 
   // Keep the address in step when a save renames, moves or creates a post
   const followPost = useCallback((post) => {
+    setFrontmatter((fm) => ({ ...fm, image: post.image, picture: undefined }));
     if (post.section !== section || post.slug !== slug) {
       navigate(`/edit/${post.section}/${post.slug}`, { replace: true });
     }
   }, [section, slug, navigate]);
 
-  // Save
+  // Save. Returns the saved post, or null if it failed
   const handleSave = useCallback(async (asDraft) => {
     setSaving(true);
     const fm = { ...frontmatter };
     if (asDraft !== undefined) fm.draft = asDraft;
 
+    let post = null;
     try {
       if (isNew) {
         const res = await fetch("/api/posts", {
@@ -92,11 +98,13 @@ export default function EditorPage() {
             description: fm.description,
             draft: fm.draft,
             code: fm.code,
+            featured: fm.featured,
+            picture: fm.picture,
             body,
           }),
         });
         await assertOk(res);
-        followPost(await res.json());
+        post = await res.json();
       } else {
         const res = await fetch(`/api/posts/${section}/${slug}`, {
           method: "PUT",
@@ -104,13 +112,15 @@ export default function EditorPage() {
           body: JSON.stringify({ frontmatter: fm, body }),
         });
         await assertOk(res);
-        followPost(await res.json());
+        post = await res.json();
       }
+      followPost(post);
       setPublishResult(null);
     } catch (err) {
       setPublishResult({ error: err.message || "Save failed" });
     }
     setSaving(false);
+    return post;
   }, [frontmatter, body, isNew, section, slug, navigate, followPost]);
 
   // Publish
@@ -146,9 +156,9 @@ export default function EditorPage() {
       });
       const result = await res.json();
       followPost(savedPost);
-      setPublishResult(result.success ? "success" : { error: result.error || "Push failed" });
+      setPublishResult(result.success ? "success" : { error: result.error || "Push failed", publish: true });
     } catch (err) {
-      setPublishResult({ error: err.message || "Request failed" });
+      setPublishResult({ error: err.message || "Request failed", publish: true });
     }
     setPublishing(false);
     setTimeout(() => setPublishResult(null), 4000);
@@ -165,12 +175,31 @@ export default function EditorPage() {
     }
   }, [section, slug, isNew, navigate]);
 
-  // Preview in dev server
-  const handlePreview = useCallback(() => {
-    const s = frontmatter.section || section || "writing";
-    const sl = frontmatter.slug || slug;
-    window.open(`http://localhost:3000/${s}/${sl}`, "_blank");
-  }, [frontmatter, section, slug]);
+  // Preview: save, then open the post on the site running on this computer
+  const handlePreview = useCallback(async () => {
+    // Opened before anything else, because browsers block tabs that open after a wait
+    const tab = window.open("", "_blank");
+    tab?.document.write("<title>Preview</title><p style='font:16px system-ui;padding:2rem'>Getting the preview ready…</p>");
+    try {
+      const post = await handleSave(undefined);
+      if (!post) return tab?.close(); // the save has already said why
+      const { state, url } = await (await fetch("/api/site")).json();
+      if (state === "ready") {
+        if (tab) tab.location = `${url}/${post.section}/${post.slug}`;
+        else setPublishResult({ error: "Your browser blocked the preview tab. Allow pop-ups for localhost:4444, then try again." });
+        return;
+      }
+      tab?.close();
+      setPublishResult({
+        error: state === "other"
+          ? "Your post is saved, but another project is using port 3000, so it can't be previewed. Stop that one, then restart the CMS."
+          : "Your post is saved, but the site isn't running, so it can't be previewed. Stop the CMS with Ctrl+C and start it again.",
+      });
+    } catch {
+      tab?.close();
+      setPublishResult({ error: "Couldn't reach the CMS server. Is it still running?" });
+    }
+  }, [handleSave]);
 
   // Insert media markdown at cursor
   const handleMediaInsert = useCallback((md) => {
@@ -223,7 +252,7 @@ export default function EditorPage() {
           >
             {mediaOpen ? "Close Media" : "Media"}
           </button>
-          <button className="btn-secondary" onClick={handlePreview}>
+          <button className="btn-secondary" onClick={handlePreview} disabled={saving}>
             Preview
           </button>
           <button
@@ -247,12 +276,12 @@ export default function EditorPage() {
             style={
               publishResult === "success"
                 ? { background: "var(--green)" }
-                : publishResult?.error
+                : publishResult?.publish
                 ? { background: "var(--red)" }
                 : {}
             }
           >
-            {publishing ? "Publishing…" : publishResult === "success" ? "✓ Published" : publishResult?.error ? "✗ Failed" : "Publish"}
+            {publishing ? "Publishing…" : publishResult === "success" ? "✓ Published" : publishResult?.publish ? "✗ Failed" : "Publish"}
           </button>
           {!isNew && (
             <button className="btn-danger" onClick={() => setDeleteModal(true)}>
@@ -270,7 +299,7 @@ export default function EditorPage() {
       )}
 
       {/* Frontmatter form */}
-      <FrontmatterForm data={frontmatter} onChange={setFrontmatter} />
+      <FrontmatterForm data={frontmatter} onChange={setFrontmatter} body={body} />
 
       {/* Editor + Preview split */}
       <div style={styles.split}>
