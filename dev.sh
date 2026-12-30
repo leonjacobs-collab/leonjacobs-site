@@ -7,7 +7,7 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 
 echo ""
 echo "  Site:   http://localhost:3000"
-echo "  Editor: run leon-editor in a separate terminal"
+echo "  Editor: run leon-editor, which starts the site too"
 echo ""
 
 cd "$DIR" && npm run dev
