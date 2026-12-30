@@ -3,6 +3,8 @@
 # Usage: ./editor.sh
 # Stop:  Ctrl+C (stops all three)
 
+# In a function so bash has read it all before the pull can replace this file
+main() {
 DIR="$(cd "$(dirname "$0")" && pwd)"
 
 trap 'kill 0' EXIT
@@ -19,6 +21,11 @@ for PORT in 4445 4444; do
     done
   fi
 done
+
+# Bring in posts made from the phone. Never blocks: offline or with clashing
+# local changes, the CMS simply starts with what's here.
+echo "Checking for new posts..."
+GIT_TERMINAL_PROMPT=0 git -C "$DIR" pull --ff-only --quiet 2>/dev/null || echo "  Couldn't update from GitHub; carrying on with what's on this Mac."
 
 "$DIR/scripts/install-missing.sh" editor editor/client
 
@@ -50,3 +57,6 @@ echo "  Site:   http://localhost:3000"
 echo ""
 
 wait
+}
+
+main; exit
