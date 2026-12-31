@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<title>Die Jacobs Verhaal</title>
+<link rel="canonical" href="https://leonmay.be/experimenting/jacobs">
+<meta name="claude:search" content="A scroll-driven 3D family history of the Jacobs family, from a marsh near Calais in 1640 to South Africa’s first democratic election in 1994. The reader scrolls through a ship at sea, relief maps, a mountain valley, wagons, a diamond that can be turned, a tent camp at night and a queue of voters at sunrise, with photographs from the family's own book. It switches between English and Afrikaans. Also a genealogy, family tree, or interactive documentary.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/story.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="scrim" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
+
+<header id="hud">
+  <div id="when"><span id="yr">1667</span><span id="pl">Guînes, France</span></div>
+  <div class="tools">
+    <button id="lang" lang="af" aria-label="Lees in Afrikaans"><span class="w">Afrikaans</span><span class="n">AF</span></button>
+    <button id="snd" aria-pressed="false">Sound off</button>
+    <button id="menu" aria-expanded="false" aria-controls="toc">Chapters</button>
+  </div>
+</header>
+<nav id="toc" hidden aria-label="Chapters"><ol>
+  <li><a href="#mark"><span class="en">The mark</span><span class="af" lang="af">Die merk</span></a></li>
+  <li><a href="#marsh"><span class="en">The marsh</span><span class="af" lang="af">Die moeras</span></a></li>
+  <li><a href="#schelde"><span class="en">The Schelde</span><span class="af" lang="af">De Schelde</span></a></li>
+  <li><a href="#goede-hoop">Goede Hoop</a></li>
+  <li><a href="#three"><span class="en">The three who lived</span><span class="af" lang="af">Die drie wat bly leef het</span></a></li>
+  <li><a href="#inland"><span class="en">Inland</span><span class="af" lang="af">Die binneland in</span></a></li>
+  <li><a href="#pebble"><span class="en">The bright pebble</span><span class="af" lang="af">Die blink klippie</span></a></li>
+  <li><a href="#war">Tent 1957</a></li>
+  <li><a href="#water">Water</a></li>
+  <li><a href="#germiston">Germiston</a></li>
+  <li><a href="#line"><span class="en">The line</span><span class="af" lang="af">Die lyn</span></a></li>
+  <li><a href="#notes"><span class="en">Where the records disagree</span><span class="af" lang="af">Waar die rekords verskil</span></a></li>
+</ol></nav>
+<div id="rail" aria-hidden="true"><i class="eq"></i><b id="lat"><span></span></b></div>
+
+<main id="story">
+<section class="s hero" id="mark" data-s="mark" data-y="1667" data-p="Guînes, France" data-paf="Guînes, Frankryk" data-lat="50.87"><div class="in"><div class="txt">
+  <h1>Die Jacobs Verhaal</h1>
+  <p class="en">How a family left a marsh in northern France and became African. 1640 to 1994, told in the marks they left behind.</p><p class="af" lang="af">Hoe ’n familie ’n moeras in Noord-Frankryk verlaat en mense van Afrika geword het. 1640 tot 1994, vertel deur die merke wat hulle nagelaat het.</p>
+  <p class="cue">Scroll to begin</p>
+</div></div></section>
+
+<section class="s" data-s="mark" data-y="1667" data-p="Guînes, France" data-paf="Guînes, Frankryk" data-lat="50.87"><div class="in"><div class="txt">
+  <h2 class="en">This is the oldest thing we have in the family’s own hand.</h2><h2 class="af" lang="af">Dit is die oudste ding wat ons in die familie se eie hand het.</h2>
+  <p class="en">On Sunday 3 July 1667, Fremin Jacob was asked to put his name to his son’s marriage contract. He could not write. He took the pen and made this mark.</p><p class="af" lang="af">Op Sondag 3 Julie 1667 is Fremin Jacob gevra om sy naam by sy seun se huwelikskontrak te skryf. Hy kon nie skryf nie. Hy het die pen geneem en hierdie merk gemaak.</p>
+</div></div></section>
+
+<section class="s" data-s="mark" data-y="1667" data-p="Guînes, France" data-paf="Guînes, Frankryk" data-lat="50.87"><div class="in"><div class="txt wide">
+  <figure><img src="img/signatures.jpg" width="1300" height="724" alt="The last page of the 1667 marriage contract, crowded with signatures and marks. Pierre Jacob’s signature is at the top centre; his father’s mark, a heavy inverted V, is to its right." data-altaf="Die laaste bladsy van die huwelikskontrak van 1667, vol handtekeninge en merke. Pierre Jacob se handtekening is bo in die middel; sy pa se merk, ’n swaar omgekeerde V, is regs daarvan."><figcaption class="en">The contract, held today in the archives at Arras</figcaption><figcaption class="af" lang="af">Die kontrak, vandag in die argief in Arras</figcaption></figure>
+  <p class="en">Twelve members of two families crowd the page. Eight draw a mark. Four can sign, and the first of them is the groom. He writes it in full: <em>Pierre Jacob</em>.</p><p class="af" lang="af">Twaalf lede van twee families verdring mekaar op die bladsy. Agt trek ’n merk. Vier kan teken, en die eerste van hulle is die bruidegom. Hy skryf dit voluit: <em>Pierre Jacob</em>.</p>
+</div></div></section>
+
+<section class="s" id="marsh" data-s="nord" data-y="1640" data-p="Vieille-Église, near Calais" data-paf="Vieille-Église, naby Calais" data-lat="50.93"><div class="in"><div class="txt">
+  <h2 class="en">The marsh</h2><h2 class="af" lang="af">Die moeras</h2>
+  <p class="en">Pierre was born about 1640 in Vieille-Église, a village on drained land behind the dunes east of Calais. The contract calls him a ploughman. He owned the cattle, the standing grain and the tools: five hundred livres’ worth.</p><p class="af" lang="af">Pierre is omstreeks 1640 gebore in Vieille-Église, ’n dorpie op drooggelegde grond agter die duine oos van Calais. Die kontrak noem hom ’n ploeër. Die beeste, die graan op die land en die gereedskap was syne, alles saam vyfhonderd livres werd.</p>
+</div></div></section>
+
+<section class="s" data-s="nord" data-y="1667" data-p="Guînes, France" data-paf="Guînes, Frankryk" data-lat="50.87"><div class="in"><div class="txt">
+  <p class="big en">He marries Suzanne de Vos, a girl from the same village, about twenty-one years old.</p><p class="big af" lang="af">Hy trou met Suzanne de Vos, ’n meisie uit dieselfde dorp, omtrent een-en-twintig jaar oud.</p>
+  <p class="en">Her parents promise 270 livres and her clothes. If Pierre dies first she keeps her linen and her jewels. If she dies first he keeps his clothes, his arms and a horse.</p><p class="af" lang="af">Haar ouers belowe 270 livres en haar klere. As Pierre eerste sterf, hou sy haar linne en haar juwele. As sy eerste sterf, hou hy sy klere, sy wapens en ’n perd.</p>
+</div></div></section>
+
+<section class="s" data-s="nord" data-y="1683" data-p="Guînes, France" data-paf="Guînes, Frankryk" data-lat="50.87"><div class="in"><div class="txt">
+  <p class="big en">Eight children are carried to the Protestant temple at Guînes to be baptised.</p><p class="big af" lang="af">Agt kinders word na die Protestantse kerk in Guînes gedra om gedoop te word.</p>
+  <ul class="kids">
+    <li class="x"><b>Pierre</b><span>1668</span><i><span class="en">18 days</span><span class="af" lang="af">18 dae</span></i></li>
+    <li class="x"><b>Pierre</b><span>1670</span><i><span class="en">24 days, a twin</span><span class="af" lang="af">24 dae, een van ’n tweeling</span></i></li>
+    <li class="x"><b>Daniel</b><span>1670</span><i><span class="en">19 days, his twin</span><span class="af" lang="af">19 dae, sy tweelingbroer</span></i></li>
+    <li><b>Suzanne</b><span>1671</span><i><span class="en">lives</span><span class="af" lang="af">bly leef</span></i></li>
+    <li><b>Daniel</b><span>1673</span><i><span class="en">lives</span><span class="af" lang="af">bly leef</span></i></li>
+    <li><b>Sara</b><span>1677</span><i><span class="en">lives</span><span class="af" lang="af">bly leef</span></i></li>
+    <li class="x"><b>Pierre</b><span>1680</span><i><span class="en">dies a child</span><span class="af" lang="af">sterf as kind</span></i></li>
+    <li class="x"><b>Abraham</b><span>1683</span><i><span class="en">dies a child</span><span class="af" lang="af">sterf as kind</span></i></li>
+  </ul>
+  <p class="en">They name three sons Pierre. None of them grows up.</p><p class="af" lang="af">Hulle noem drie seuns Pierre. Nie een van hulle word groot nie.</p>
+</div></div></section>
+
+<section class="s" data-s="nord" data-y="1685" data-p="France" data-paf="Frankryk" data-lat="50.87"><div class="in"><div class="txt">
+  <h2 class="en">Then the king forbids their church.</h2><h2 class="af" lang="af">Toe verbied die koning hulle kerk.</h2>
+  <p class="en">On 22 October 1685 Louis XIV’s revocation of the Edict of Nantes takes effect. Protestant temples are to be pulled down and their schools shut. Children must be baptised Catholic. Leaving France is a crime.</p><p class="af" lang="af">Op 22 Oktober 1685 tree Lodewyk XIV se herroeping van die Edik van Nantes in werking. Protestantse kerke moet gesloop en hulle skole gesluit word. Kinders moet Katoliek gedoop word. Om Frankryk te verlaat, is ’n misdaad.</p>
+</div></div></section>
+
+<section class="s" data-s="nord" data-y="1686" data-p="The coast road north" data-paf="Die kuspad noord" data-lat="51.37"><div class="in"><div class="txt">
+  <p class="big en">Most of the Guînes congregation runs anyway.</p><p class="big af" lang="af">Die meeste van die gemeente in Guînes vlug in elk geval.</p>
+  <p class="en">Four or five hundred people, their minister among them, make for Cadzand and Groede in Dutch Zeeland, about a hundred kilometres up the coast. Nobody wrote down which road the Jacobs family took. The next time we see them, they are on a Dutch ship.</p><p class="af" lang="af">Vier- of vyfhonderd mense, met hulle predikant by, mik vir Cadzand en Groede in Nederlandse Zeeland, sowat honderd kilometer teen die kus op. Niemand het neergeskryf watter pad die Jacob-gesin gevat het nie. Toe ons hulle weer sien, is hulle op ’n Nederlandse skip.</p>
+</div></div></section>
+
+<section class="s" data-s="nord" data-y="1687" data-p="Zeeland, Dutch Republic" data-paf="Zeeland, Nederland" data-lat="51.42"><div class="in"><div class="txt">
+  <p class="big en">The Dutch East India Company needs farmers at the bottom of Africa.</p><p class="big af" lang="af">Die VOC soek boere aan die onderpunt van Afrika.</p>
+  <p class="en">It offers refugees free passage and land at the Cape. Tools, seed and cattle come on credit, to be repaid in produce. They must swear loyalty and stay five years.</p><p class="af" lang="af">Die Kompanjie bied vlugtelinge ’n gratis oortog en grond aan die Kaap. Gereedskap, saad en vee kry hulle op skuld, wat uit die oes terugbetaal moet word. Hulle moet trou sweer en vyf jaar bly.</p>
+</div></div></section>
+
+<section class="s" id="schelde" data-s="sail" data-y="1688" data-p="The Wielingen, Zeeland" data-paf="Die Wielingen, Zeeland" data-lat="51.4"><div class="in"><div class="txt">
+  <h2 class="en">The Schelde</h2><h2 class="af" lang="af">De Schelde</h2>
+  <p class="en">She sails on 19 February 1688 with 107 crew, 105 soldiers and 29 passengers. Pierre is about forty-eight and Suzanne about forty-two. Their daughter Suzanne is sixteen, Daniel fourteen, Sara ten.</p><p class="af" lang="af">Sy vertrek op 19 Februarie 1688 met 107 bemanningslede, 105 soldate en 29 passasiers. Pierre is omtrent agt-en-veertig en Suzanne omtrent twee-en-veertig. Hulle dogter Suzanne is sestien, Daniel veertien en Sara tien.</p>
+</div></div></section>
+
+<section class="s" data-s="sail" data-y="1688" data-p="North Atlantic" data-paf="Noord-Atlantiese Oseaan" data-lat="38"><div class="in"><div class="txt">
+  <p class="big en">Half of a future phone book is below deck.</p><p class="big af" lang="af">Die helfte van ’n toekomstige telefoongids sit onderdeks.</p>
+  <p class="en">Hercule des Prez is there with his wife and six children: the Du Preez family. So is Guillaume Nel, with a one-year-old and a baby. So is a man called Daniel Terrier. In four years’ time he will marry Sara.</p><p class="af" lang="af">Hercule des Prez is daar met sy vrou en ses kinders: die Du Preez-familie. So ook Guillaume Nel, met ’n eenjarige en ’n baba. En ’n man met die naam Daniel Terrier. Vier jaar later trou hy met Sara.</p>
+</div></div></section>
+
+<section class="s" data-s="storm" data-y="1688" data-p="Off the coast of Africa" data-paf="Voor die kus van Afrika" data-lat="22"><div class="in"><div class="txt">
+  <h2 class="en">Eight days out, the storm.</h2><h2 class="af" lang="af">Agt dae op see, toe die storm.</h2>
+  <p class="en">It is bad enough that the skipper, Aarnoud Scheiteruit, runs for shelter at São Tiago in the Cape Verde islands. Of all the sailors who signed on with the Company, two in every three never came home.</p><p class="af" lang="af">Dit is so erg dat die skipper, Aarnoud Scheiteruit, by São Tiago in die Kaap Verdiese Eilande gaan skuil. Van al die matrose wat by die Kompanjie aangesluit het, het twee uit elke drie nooit weer die huis gesien nie.</p>
+</div></div></section>
+
+<section class="s" data-s="atl" data-y="1688" data-p="São Tiago, Cape Verde" data-paf="São Tiago, Kaap Verde" data-lat="15"><div class="in"><div class="txt">
+  <p class="big en">From here the wind decides the route.</p><p class="big af" lang="af">Van hier af bepaal die wind die roete.</p>
+  <p class="en">Ships bound for the Cape swung far out towards Brazil to find the westerlies, then ran back across the whole South Atlantic.</p><p class="af" lang="af">Skepe op pad Kaap toe het ver na Brasilië se kant toe uitgeswaai om die westewinde te vind, en dan oor die hele Suid-Atlantiese Oseaan teruggejaag.</p>
+</div></div></section>
+
+<section class="s" data-s="atl" data-y="1688" data-p="South Atlantic" data-paf="Suid-Atlantiese Oseaan" data-lat="-26"><div class="in"><div class="txt">
+  <p class="figure en">107 days</p><p class="figure af" lang="af">107 dae</p>
+  <p class="en">Five days short of land a second storm hits them. Historians have tabulated the Company’s voyages, with a column for people who died between the Netherlands and the Cape. For this one it is blank.</p><p class="af" lang="af">Vyf dae van land af tref ’n tweede storm hulle. Geskiedkundiges het die Kompanjie se vaarte in tabelle opgeteken, met ’n kolom vir mense wat tussen Nederland en die Kaap gesterf het. Vir hierdie vaart is dit leeg.</p>
+</div></div></section>
+
+<section class="s" data-s="cape" data-y="1688" data-p="Table Bay" data-paf="Tafelbaai" data-lat="-33.9"><div class="in"><div class="txt">
+  <h2 class="en">5 June 1688</h2><h2 class="af" lang="af">5 Junie 1688</h2>
+  <p class="en">Table Bay, in the southern winter. All five of them walk off the ship. A passenger’s baby, Jacob Prevost, is born in the bay.</p><p class="af" lang="af">Tafelbaai, in die suidelike winter. Al vyf van hulle stap van die skip af. ’n Passasier se baba, Jacob Prevost, word in die baai gebore.</p>
+</div></div></section>
+
+<section class="s" id="goede-hoop" data-s="valley" data-y="1688" data-p="Drakenstein" data-lat="-33.89"><div class="in"><div class="txt">
+  <h2>Goede Hoop</h2>
+  <p class="en">Wagons carry them inland to the Drakenstein valley. The Company has marked out 125 acres for Pierre beside the Dwars River, under the Simonsberg. The plot is called De Goede Hoop: Good Hope.</p><p class="af" lang="af">Waens neem hulle na die Drakensteinvallei in die binneland. Die Kompanjie het 125 akker vir Pierre afgemeet langs die Dwarsrivier, onder die Simonsberg. Die stuk grond heet De Goede Hoop.</p>
+</div></div></section>
+
+<section class="s" data-s="valley" data-y="1688" data-p="Drakenstein" data-lat="-33.89"><div class="in"><div class="txt">
+  <p class="big en">The land was not empty.</p><p class="big af" lang="af">Die land was nie leeg nie.</p>
+  <p class="en">Khoekhoe herders had grazed cattle in these valleys for many centuries. The plots handed to the French were cut from that pasture, and the herders were pushed off it.</p><p class="af" lang="af">Khoekhoe-veeboere het al eeue lank hulle beeste in hierdie valleie laat wei. Die plase wat aan die Franse gegee is, is uit daardie weiveld gesny, en die veeboere is daarvan verdryf.</p>
+</div></div></section>
+
+<section class="s" data-s="valley" data-y="1689" data-p="De Goede Hoop" data-lat="-33.89"><div class="in"><div class="txt">
+  <p class="big en">Everything they need to start a life, on credit.</p><p class="big af" lang="af">Alles wat hulle nodig het om ’n lewe te begin, op skuld.</p>
+  <p class="en">Eight bags of wheat. Three pounds of pepper. An iron pot. Two spades, two axes, two sickles, a trowel. Fifty-five pounds of nails. A quarter share in a plough.</p><p class="af" lang="af">Agt sakke koring. Drie pond peper. ’n Ysterpot. Twee grawe, twee byle, twee sekels, ’n troffel. Vyf-en-vyftig pond spykers. ’n Kwart-aandeel in ’n ploeg.</p>
+  <p class="en"><strong>Debt to the Company: 560 guilders.</strong></p><p class="af" lang="af"><strong>Skuld by die Kompanjie: 560 gulde.</strong></p>
+</div></div></section>
+
+<section class="s" data-s="valley" data-y="1693" data-p="De Goede Hoop" data-lat="-33.89"><div class="in"><div class="txt">
+  <h2 class="en">Pierre gets five years.</h2><h2 class="af" lang="af">Pierre kry vyf jaar.</h2>
+  <p class="en">In 1690 a relief fund sent from Batavia is shared out by need. Pierre is given 640 guilders, the third-largest sum of anyone. In 1693 he dies, a little over fifty. He had crossed the world to plough his own ground, and he had.</p><p class="af" lang="af">In 1690 word ’n hulpfonds uit Batavia volgens behoefte verdeel. Pierre kry 640 gulde, die derde grootste bedrag van almal. In 1693 sterf hy, iets ouer as vyftig. Hy het die wêreld oorgesteek om sy eie grond te ploeg, en hy het dit gedoen.</p>
+</div></div></section>
+
+<section class="s" data-s="valley" data-y="1703" data-p="De Goede Hoop" data-lat="-33.89"><div class="in"><div class="txt">
+  <p class="big en">Suzanne works the farm without him.</p><p class="big af" lang="af">Suzanne boer sonder hom voort.</p>
+  <p class="en">Later she marries Nicolas de Lanoy, a neighbour’s son from Boschendal, whose family came from the same corner of France. For a few years the two farms are one. Then in 1703 Nicolas dies as well.</p><p class="af" lang="af">Later trou sy met Nicolas de Lanoy, ’n buurman se seun van Boschendal, wie se familie uit dieselfde hoek van Frankryk kom. ’n Paar jaar lank is die twee plase een. Dan, in 1703, sterf Nicolas ook.</p>
+</div></div></section>
+
+<section class="s" data-s="valley" data-y="1708" data-p="De Goede Hoop" data-lat="-33.89"><div class="in"><div class="txt">
+  <p class="big en">In May 1708 clerks come to write down everything she left.</p><p class="big af" lang="af">In Mei 1708 kom klerke alles neerskryf wat sy nagelaat het.</p>
+  <ul class="inv">
+    <li><span class="en">1 old broken plough</span><span class="af" lang="af">1 ou stukkende ploeg</span></li><li><span class="en">1 old wagon</span><span class="af" lang="af">1 ou wa</span></li><li><span class="en">11 draught oxen</span><span class="af" lang="af">11 trekosse</span></li><li><span class="en">20 sheep</span><span class="af" lang="af">20 skape</span></li>
+    <li><span class="en">3 chairs</span><span class="af" lang="af">3 stoele</span></li><li><span class="en">1 table</span><span class="af" lang="af">1 tafel</span></li><li>1 bed</li><li><span class="en">1 blanket</span><span class="af" lang="af">1 kombers</span></li><li><span class="en">2 iron pots</span><span class="af" lang="af">2 ysterpotte</span></li><li><span class="en">2 half-leaguers of wine</span><span class="af" lang="af">2 halwe leêrs wyn</span></li>
+  </ul>
+</div></div></section>
+
+<section class="s" data-s="valley" data-y="1708" data-p="De Goede Hoop" data-lat="-33.89"><div class="in"><div class="txt">
+  <figure class="sm"><img src="img/daniell.jpg" width="476" height="281" alt="Engraving of Goede Hoop around 1800: a steep mountain above a white farmhouse, with an ox-wagon by the river." data-altaf="Gravure van Goede Hoop omstreeks 1800: ’n steil berg bokant ’n wit plaashuis, met ’n ossewa by die rivier."><figcaption class="en">Goede Hoop about 1800, after Samuel Daniell</figcaption><figcaption class="af" lang="af">Goede Hoop omstreeks 1800, na Samuel Daniell</figcaption></figure>
+  <p class="en">That same month the title to the farm was finally issued. It went to her heirs. Pierre’s account still owed the Company 421 guilders.</p><p class="af" lang="af">In dieselfde maand is die titelakte van die plaas eindelik uitgereik. Dit het na haar erfgename gegaan. Pierre se rekening het die Kompanjie nog 421 gulde geskuld.</p>
+  <p class="en">Suzanne’s inventory lists no slaves. Later owners of the farm did keep them. In 1843 part of Goede Hoop was given for a village for people freed from slavery. It is called Pniel, and it is still there.</p><p class="af" lang="af">Suzanne se inventaris noem geen slawe nie. Latere eienaars van die plaas het wel slawe gehad. In 1843 is ’n deel van Goede Hoop afgestaan vir ’n dorp vir mense wat uit slawerny vrygestel is. Dit heet Pniël, en dit is vandag nog daar.</p>
+</div></div></section>
+
+<section class="s" id="three" data-s="sa" data-y="1700" data-p="Drakenstein" data-lat="-33.8"><div class="in"><div class="txt">
+  <h2 class="en">The three who lived</h2><h2 class="af" lang="af">Die drie wat bly leef het</h2>
+  <p class="en">Suzanne married Gerrit van Vuuren, first owner of the farm Bellingham, and was dead by about twenty-five. Sara married Daniel Terrier from the ship. Widowed at about twenty-two, she married again: Jean du Buis, a wine farmer from Calais.</p><p class="af" lang="af">Suzanne trou met Gerrit van Vuuren, die eerste eienaar van die plaas Bellingham, en is op omtrent vyf-en-twintig dood. Sara trou met Daniel Terrier van die skip. Op omtrent twee-en-twintig is sy ’n weduwee, en sy trou weer: met Jean du Buis, ’n wynboer van Calais.</p>
+</div></div></section>
+
+<section class="s" data-s="sa" data-y="1702" data-p="Wagenmakersvallei" data-lat="-33.64"><div class="in"><div class="txt">
+  <h2 class="en">Daniel picks up an s.</h2><h2 class="af" lang="af">Daniel kry ’n s by.</h2>
+  <p class="en">Our line runs through Daniel, the only son to reach Africa. In 1702 he marries Louise Cordier and takes the farm Leeuwen Tuin, near today’s Wellington. He is Daniel Jacob. The registers call his children Jacobs. The French name has become an Afrikaans one.</p><p class="af" lang="af">Ons lyn loop deur Daniel, die enigste seun wat Afrika gehaal het. In 1702 trou hy met Louise Cordier en kry hy die plaas Leeuwen Tuin, naby die huidige Wellington. Hy is Daniel Jacob. Die registers noem sy kinders Jacobs. Die Franse van het ’n Afrikaanse een geword.</p>
+</div></div></section>
+
+<section class="s" data-s="sa" data-y="1761" data-p="The Cape frontier" data-paf="Die Kaapse grens" data-lat="-28"><div class="in"><div class="txt">
+  <p class="big en">Sara’s great-grandson was nearly seven feet tall and wanted by the government.</p><p class="big af" lang="af">Sara se agterkleinseun was amper sewe voet lank, en die regering het hom gesoek.</p>
+  <p class="en">Coenraad de Buys, born in 1761, rebelled against the Cape, lived at the court of the Xhosa chief Ngqika, married African women and led his clan north until the maps ran out. He vanished near the Limpopo about 1821. His descendants, the Buys people, still own Buysdorp, below the Soutpansberg.</p><p class="af" lang="af">Coenraad de Buys, gebore in 1761, het teen die Kaap in opstand gekom, aan die hof van die Xhosa-hoofman Ngqika gewoon, met Afrika-vroue getrou en sy mense noordwaarts gelei tot waar die kaarte ophou. Omstreeks 1821 het hy naby die Limpopo verdwyn. Sy nasate, die Buys-mense, besit steeds Buysdorp, onder die Soutpansberg.</p>
+</div></div></section>
+
+<section class="s" id="inland" data-s="sa" data-y="1815" data-p="Graaff-Reinet" data-lat="-32.25"><div class="in"><div class="txt">
+  <h2 class="en">Inland</h2><h2 class="af" lang="af">Die binneland in</h2>
+  <p class="en">Every generation moves further from the sea. Daniel’s grandson Philip is a burgher of Graaff-Reinet by 1789. Philip’s son, another Daniel, marries there in 1815 and farms at Beaufort West, on the edge of the Great Karoo.</p><p class="af" lang="af">Elke geslag trek verder van die see af weg. Daniel se kleinseun Philip is teen 1789 ’n burger van Graaff-Reinet. Philip se seun, nog ’n Daniel, trou daar in 1815 en boer by Beaufort-Wes, op die rand van die Groot Karoo.</p>
+</div></div></section>
+
+<section class="s" data-s="trek" data-y="1836" data-p="The Great Karoo" data-paf="Die Groot Karoo" data-lat="-31.5"><div class="in"><div class="txt">
+  <h2 class="en">Then they leave the colony altogether.</h2><h2 class="af" lang="af">Toe verlaat hulle die kolonie heeltemal.</h2>
+  <p class="en">In the 1830s thousands of Dutch-speaking farmers load their wagons and go north. They want land, and an end to frontier war. They also want to be out from under a British government that has just abolished slavery and is changing the rules they live by.</p><p class="af" lang="af">In die 1830’s laai duisende Hollandssprekende boere hulle waens en trek noord. Hulle soek grond, en ’n einde aan die grensoorloë. Hulle wil ook wegkom van ’n Britse regering wat pas slawerny afgeskaf het en die reëls verander waarvolgens hulle leef.</p>
+</div></div></section>
+
+<section class="s" data-s="laager" data-y="1838" data-p="Ncome River, Zululand" data-paf="Ncomerivier, Zululand" data-lat="-28.1"><div class="in"><div class="txt">
+  <h2 class="en">One cousin goes east.</h2><h2 class="af" lang="af">Een neef gaan oos.</h2>
+  <p class="en">In February 1838 the Zulu king Dingane has Piet Retief and his party killed, then sends his regiments against the trekkers’ camps. About five hundred people die, roughly half of them servants. Pieter Daniel Jacobs, a cousin from Beaufort West, answers the call for help. He reaches Andries Pretorius with sixty men on 15 December.</p><p class="af" lang="af">In Februarie 1838 laat die Zulu-koning Dingane vir Piet Retief en sy geselskap doodmaak, en stuur dan sy regimente teen die trekkers se laers. Omtrent vyfhonderd mense sterf, sowat die helfte van hulle bediendes. Pieter Daniel Jacobs, ’n neef van Beaufort-Wes, antwoord op die hulproep. Op 15 Desember bereik hy Andries Pretorius met sestig man.</p>
+</div></div></section>
+
+<section class="s" data-s="laager" data-y="1838" data-p="Ncome River, 16 December" data-paf="Ncomerivier, 16 Desember" data-lat="-28.1"><div class="in"><div class="txt">
+  <p class="big en">Dawn, in mist. Lanterns hang from the wagons.</p><p class="big af" lang="af">Dagbreek, in die mis. Lanterns hang aan die waens.</p>
+  <p class="en">Inside the ring are about 470 men with muskets and small cannon, Pieter and two of his sons among them. Outside are at least ten thousand Zulu soldiers, most of them armed with spears.</p><p class="af" lang="af">Binne die laer is omtrent 470 man met gewere en klein kanonne, Pieter en twee van sy seuns onder hulle. Buite is minstens tienduisend Zulu-soldate, die meeste met assegaaie gewapen.</p>
+</div></div></section>
+
+<section class="s" data-s="laager" data-y="1838" data-p="Ncome River, 16 December" data-paf="Ncomerivier, 16 Desember" data-lat="-28.1"><div class="in"><div class="txt">
+  <p class="figure en">3,000 dead. 3 wounded.</p><p class="figure af" lang="af">3 000 dood. 3 gewond.</p>
+  <p class="en">All of the dead are Zulu. Each light is one of them. The trekkers renamed the river Blood River and kept the day holy. For the Zulu it was a day of mourning. South Africa now marks it as the Day of Reconciliation.</p><p class="af" lang="af">Al die dooies is Zulu’s. Elke lig is een van hulle. Die trekkers het die rivier Bloedrivier genoem en die dag heilig gehou. Vir die Zulu’s was dit ’n dag van rou. Vandag gedenk Suid-Afrika dit as Versoeningsdag.</p>
+</div></div></section>
+
+<section class="s" data-s="trek" data-y="1842" data-p="Crossing the Orange River" data-paf="Oor die Oranjerivier" data-lat="-29.8"><div class="in"><div class="txt">
+  <p class="big en">Two baptisms tell us when our own line crossed.</p><p class="big af" lang="af">Twee dope vertel ons wanneer ons eie lyn oorgesteek het.</p>
+  <p class="en">One of Daniel’s grandchildren is baptised at Beaufort West in July 1837. The next child in that family is baptised at Modder River in April 1842. Somewhere between those two Sundays, Daniel, his wife Catharina Fouché and most of their children crossed the Orange River for good.</p><p class="af" lang="af">Een van Daniel se kleinkinders is in Julie 1837 op Beaufort-Wes gedoop. Die volgende kind in daardie gesin is in April 1842 by Modderrivier gedoop. Iewers tussen daardie twee Sondae het Daniel, sy vrou Catharina Fouché en die meeste van hulle kinders vir goed oor die Oranjerivier gegaan.</p>
+</div></div></section>
+
+<section class="s" data-s="sb" data-y="1845" data-p="Winburg" data-lat="-28.52"><div class="in"><div class="txt">
+  <h2 class="en">Three baptisms in one day</h2><h2 class="af" lang="af">Drie dope op een dag</h2>
+  <p class="en">Ministers are rare north of the Orange. On 21 December 1845 Daniel Jacobus Jacobs and Francina bring three children to the church at Winburg at once. The youngest is eight months old. They call him Salomon Jacobus, and the name will last.</p><p class="af" lang="af">Predikante is skaars noord van die Oranje. Op 21 Desember 1845 bring Daniel Jacobus Jacobs en Francina drie kinders gelyk na die kerk op Winburg. Die jongste is agt maande oud. Hulle noem hom Salomon Jacobus, en die naam sal bly.</p>
+</div></div></section>
+
+<section class="s" id="pebble" data-s="gem" data-y="1867" data-p="De Kalk, near Hopetown" data-paf="De Kalk, naby Hopetown" data-lat="-29.6"><div class="in"><div class="txt">
+  <h2 class="en">The bright pebble</h2><h2 class="af" lang="af">Die blink klippie</h2>
+  <p class="en">Salomon’s fourth cousin Erasmus Jacobs, fifteen years old, picks up a pretty stone on the bank of the Orange River. The children use it to play five-stones.</p><p class="af" lang="af">’n Ver neef van Salomon, die vyftienjarige Erasmus Jacobs, tel ’n mooi klip op die oewer van die Oranjerivier op. Die kinders speel vyfklip daarmee.</p>
+  <p class="hint en">Drag the stone sideways to turn it.</p><p class="hint af" lang="af">Sleep die steen sywaarts om dit te draai.</p>
+</div></div></section>
+
+<section class="s" data-s="gem" data-y="1867" data-p="De Kalk, near Hopetown" data-paf="De Kalk, naby Hopetown" data-lat="-29.6"><div class="in"><div class="txt">
+  <p class="big en">A neighbour, Schalk van Niekerk, offers to buy it. Mrs Jacobs won’t hear of it. It’s a pebble. He can have it.</p><p class="big af" lang="af">’n Buurman, Schalk van Niekerk, bied aan om dit te koop. Mevrou Jacobs wil niks daarvan hoor nie. Dis ’n klippie. Hy kan dit maar kry.</p>
+  <p class="en">It cuts glass. It goes to Grahamstown by ordinary post, where a doctor weighs it: just over 21 carats. It is the first diamond ever authenticated in South Africa. The governor of the Cape buys it for £500.</p><p class="af" lang="af">Dit sny glas. Dit gaan met die gewone pos na Grahamstad, waar ’n dokter dit weeg: net meer as 21 karaat. Dit is die eerste diamant wat ooit in Suid-Afrika bevestig is. Die goewerneur van die Kaap koop dit vir £500.</p>
+</div></div></section>
+
+<section class="s" data-s="gem" data-y="1867" data-p="Jacobsdal" data-lat="-29.13"><div class="in"><div class="txt">
+  <p class="big en">The same year, some ninety kilometres away, Salomon gets married.</p><p class="big af" lang="af">In dieselfde jaar, sowat negentig kilometer daarvandaan, trou Salomon.</p>
+  <p class="en">On 23 September 1867, at Jacobsdal, he marries Martha Badenhorst. He is twenty-two and a stock farmer. She is sixteen. It is two hundred years and one summer since a ploughman signed his name at Guînes.</p><p class="af" lang="af">Op 23 September 1867 trou hy op Jacobsdal met Martha Badenhorst. Hy is twee-en-twintig en ’n veeboer. Sy is sestien. Dit is tweehonderd jaar en een somer sedert ’n ploeër sy naam in Guînes geteken het.</p>
+</div></div></section>
+
+<section class="s" data-s="gem" data-y="1877" data-p="Dutoitspan, Kimberley" data-lat="-28.76"><div class="in"><div class="txt">
+  <figure class="sm round"><img src="img/erasmus.jpg" width="220" height="220" alt="Portrait of Erasmus Jacobs as an older man with a full dark beard." data-altaf="Portret van Erasmus Jacobs as ouer man met ’n vol donker baard."><figcaption>Erasmus Jacobs</figcaption></figure>
+  <p class="en">The Eureka, cut to 10.73 carats, is in a museum in Kimberley. Erasmus died in 1933. The newspapers called him poor and obscure.</p><p class="af" lang="af">Die Eureka, geslyp tot 10,73 karaat, is in ’n museum in Kimberley. Erasmus is in 1933 oorlede. Die koerante het hom arm en onbekend genoem.</p>
+  <p class="en">The rush he started built a city. Salomon’s son was baptised there in 1877, in the parish of Dutoitspan, among the diggings. He was also called Salomon Jacobus.</p><p class="af" lang="af">Die stormloop wat hy aan die gang gesit het, het ’n stad gebou. Salomon se seun is in 1877 daar gedoop, in die gemeente Dutoitspan, tussen die delwerye. Hy was ook Salomon Jacobus.</p>
+</div></div></section>
+
+<section class="s" id="war" data-s="veld" data-y="1899" data-p="Hopetown district" data-paf="Distrik Hopetown" data-lat="-29.62"><div class="in"><div class="txt">
+  <h2>Tent 1957</h2>
+  <p class="en">In October 1899 Britain and the Boer republics go to war, and the border runs straight through this family’s country. The two Salomons, father and son, live on the British side of it. They ride with the Boers. That makes them Cape Rebels, and the charge is high treason.</p><p class="af" lang="af">In Oktober 1899 gaan Brittanje en die Boererepublieke oorlog toe, en die grens loop reg deur hierdie familie se wêreld. Die twee Salomons, pa en seun, woon aan die Britse kant. Hulle ry saam met die Boere. Dit maak hulle Kaapse rebelle, en die aanklag is hoogverraad.</p>
+</div></div></section>
+
+<section class="s" data-s="veld" data-y="1900" data-p="Vooruitzicht, Boshof district" data-paf="Vooruitzicht, distrik Boshof" data-lat="-28.54"><div class="in"><div class="txt">
+  <figure><img src="img/farm.jpg" width="666" height="485" alt="A thatched farmhouse with its roof burning. The family’s furniture and bedding stand on the open ground in front." data-altaf="’n Grasdakplaashuis waarvan die dak brand. Die gesin se meubels en beddegoed staan buite op die werf."><figcaption class="en">A Boer farmhouse burnt by British troops</figcaption><figcaption class="af" lang="af">’n Boerewoning, afgebrand deur Britse troepe</figcaption></figure>
+  <p class="en">To starve the commandos, the British army burns the farms. Hendrik Willemse is away fighting. His wife Martha takes their children from the farm Vooruitzicht and runs. They stay ahead of the columns for eighteen months.</p><p class="af" lang="af">Om die kommando’s uit te honger, brand die Britse leër die plase af. Hendrik Willemse is weg om te veg. Sy vrou Martha vat hulle kinders van die plaas Vooruitzicht af en vlug. Agttien maande lank bly hulle voor die kolonnes uit.</p>
+</div></div></section>
+
+<section class="s" data-s="camp" data-y="1901" data-p="Kimberley concentration camp" data-paf="Konsentrasiekamp Kimberley" data-lat="-28.74"><div class="in"><div class="txt">
+  <h2 class="en">8 June 1901</h2><h2 class="af" lang="af">8 Junie 1901</h2>
+  <p class="en">They are caught, and entered in the register at Kimberley. A mother of forty-nine. Anna, Francina, Hendrik, Jacobus. And Martha Magrieta, thirteen years old. Tent number 1957.</p><p class="af" lang="af">Hulle word gevang en op Kimberley in die register geskryf. ’n Ma van nege-en-veertig. Anna, Francina, Hendrik, Jacobus. En Martha Magrieta, dertien jaar oud. Tentnommer 1957.</p>
+</div></div></section>
+
+<section class="s" data-s="camp" data-y="1901" data-p="Kimberley concentration camp" data-paf="Konsentrasiekamp Kimberley" data-lat="-28.74"><div class="in"><div class="txt">
+  <p class="big en">They arrive just before the worst month.</p><p class="big af" lang="af">Hulle kom net voor die ergste maand aan.</p>
+  <p class="en">In July the measles peaks. It is midwinter, on loose sand, with too few tents and too little water. Nearly four thousand white prisoners are crowded in, and more than a thousand Black refugees are held at the same camp.</p><p class="af" lang="af">In Julie is die masels op sy ergste. Dit is midwinter, op los sand, met te min tente en te min water. Byna vierduisend wit gevangenes is saamgehok, en meer as ’n duisend swart vlugtelinge word in dieselfde kamp aangehou.</p>
+</div></div></section>
+
+<section class="s" data-s="camp" data-y="1902" data-p="South Africa" data-paf="Suid-Afrika" data-lat="-28.74"><div class="in"><div class="txt">
+  <p class="figure en">28,000</p><p class="figure af" lang="af">28 000</p>
+  <p class="en">That many Boer civilians died in the camps, most of them children. At least twenty thousand Black South Africans died in camps of their own, and far fewer of their names were kept.</p><p class="af" lang="af">Soveel Boereburgerlikes het in die kampe gesterf, die meeste van hulle kinders. Minstens twintigduisend swart Suid-Afrikaners het in kampe van hulle eie gesterf, en baie minder van hulle name is bewaar.</p>
+  <p class="en">Martha Magrieta walked out on 29 October 1902, after 508 days.</p><p class="af" lang="af">Martha Magrieta het op 29 Oktober 1902 uitgestap, ná 508 dae.</p>
+</div></div></section>
+
+<section class="s" data-s="camp" data-y="1902" data-p="Hopetown district" data-paf="Distrik Hopetown" data-lat="-29.62"><div class="in"><div class="txt">
+  <figure><img src="img/rebels.jpg" width="1000" height="669" alt="Captured rebels in civilian clothes standing between lines of British soldiers outside a church, while an officer reads from a paper." data-altaf="Gevange rebelle in burgerdrag tussen rye Britse soldate voor ’n kerk, terwyl ’n offisier uit ’n dokument lees."><figcaption class="en">Sentences read out to other Cape rebels at Graaff-Reinet</figcaption><figcaption class="af" lang="af">Vonnisse word aan ander Kaapse rebelle op Graaff-Reinet voorgelees</figcaption></figure>
+  <p class="en">Hundreds of Cape rebels were condemned to death and about forty-four were shot or hanged. The two Salomons were caught as the war ended, and tried on 5 July 1902, five weeks after the peace. Under “sentence” the register is blank.</p><p class="af" lang="af">Honderde Kaapse rebelle is ter dood veroordeel en omtrent vier-en-veertig is geskiet of gehang. Die twee Salomons is teen die einde van die oorlog gevang en op 5 Julie 1902 verhoor, vyf weke ná die vrede. Onder “vonnis” is die register leeg.</p>
+</div></div></section>
+
+<section class="s" id="water" data-s="water" data-y="1909" data-p="Plooysburg, Kimberley district" data-paf="Plooysburg, distrik Kimberley" data-lat="-29"><div class="in"><div class="txt">
+  <h2 class="en">The rebel marries the girl from tent 1957.</h2><h2 class="af" lang="af">Die rebel trou met die meisie uit tent 1957.</h2>
+  <figure class="bare"><img src="img/couple.webp" width="873" height="545" alt="Oval hand-tinted portrait of Salomon Jacobs in a dark suit and Martha in a pale blouse." data-altaf="Ovaal ingekleurde portret van Salomon Jacobs in ’n donker pak en Martha in ’n ligte bloes."></figure>
+  <p class="en">Salomon Jacobus Jacobs and Martha Magrieta Willemse, 21 January 1909. Their first child arrives on his father’s birthday. There is only one possible name for him.</p><p class="af" lang="af">Salomon Jacobus Jacobs en Martha Magrieta Willemse, 21 Januarie 1909. Hulle eerste kind word op sy pa se verjaardag gebore. Daar is net een moontlike naam vir hom.</p>
+</div></div></section>
+
+<section class="s" data-s="water" data-y="1932" data-p="Kalkdrift, Modder River" data-paf="Kalkdrift, Modderrivier" data-lat="-29.04"><div class="in"><div class="txt">
+  <p class="big en">Seven children, on a farm called Kalkdrift.</p><p class="big af" lang="af">Sewe kinders, op ’n plaas met die naam Kalkdrift.</p>
+  <ul class="seven">
+    <li>Solomon<span>1909</span></li><li>Hendrik<span>1913</span></li><li>Johannes<span>1918</span></li><li>Daniel<span>1922</span></li><li>Jacobus<span>1924</span></li><li>Willem<span>1928</span></li><li>Johanna<span>1932</span></li>
+  </ul>
+  <p class="en">Martha names her second son after her father, Hendrik, who was out on commando when they burnt the farms. Later the place is called Three Oaks.</p><p class="af" lang="af">Martha noem haar tweede seun na haar pa, Hendrik, wat op kommando was toe hulle die plase afgebrand het. Later word die plek Three Oaks genoem.</p>
+</div></div></section>
+
+<section class="s" data-s="water" data-y="1938" data-p="Vaalharts" data-lat="-27.92"><div class="in"><div class="txt">
+  <figure class="tall"><img src="img/brothers.jpg" width="647" height="718" alt="Studio portrait of five of the Jacobs brothers in dark suits, three standing and two seated." data-altaf="Ateljeeportret van vyf van die Jacobs-broers in donker pakke, drie wat staan en twee wat sit."><figcaption class="en">Five of the six brothers: Danie, Sollie and Willie behind, Soon and Koos in front</figcaption><figcaption class="af" lang="af">Vyf van die ses broers: Danie, Sollie en Willie agter, Soon en Koos voor</figcaption></figure>
+  <p class="en">After the drought and the Depression the state leads the Vaal River into the dry Harts valley, on land the Batlhaping had lived on. White farmers who have lost everything are given plots and water. Salomon’s last years are spent here.</p><p class="af" lang="af">Ná die droogte en die Depressie lei die staat die Vaalrivier na die droë Hartsvallei, op grond waar die Batlhaping gewoon het. Wit boere wat alles verloor het, kry persele en water. Salomon bring sy laaste jare hier deur.</p>
+</div></div></section>
+
+<section class="s" data-s="water" data-y="1953" data-p="Vaalharts" data-lat="-27.92"><div class="in"><div class="txt">
+  <figure class="tall"><img src="img/stone.jpg" width="430" height="611" alt="Salomon’s gravestone: polished dark granite with a pointed arch, inscribed in Afrikaans." data-altaf="Salomon se grafsteen: gepoleerde donker graniet met ’n spits boog en ’n Afrikaanse inskripsie."></figure>
+  <p class="en">Salomon dies on 19 August 1953. He is the first person buried in the Vaalharts cemetery. Look at the shape of the stone.</p><p class="af" lang="af">Salomon sterf op 19 Augustus 1953. Hy is die eerste mens wat in die Vaalharts-begraafplaas begrawe word. Kyk na die vorm van die steen.</p>
+</div></div></section>
+
+<section class="s" data-s="water" data-y="1983" data-p="South Africa" data-paf="Suid-Afrika" data-lat="-27.92"><div class="in"><div class="txt">
+  <h2 class="en">Martha lives another thirty years.</h2><h2 class="af" lang="af">Martha leef nog dertig jaar.</h2>
+  <p class="en">She was thirteen when she was put behind the wire. She died in 1983, in her nineties, a grandmother and great-grandmother. Everything after this point is living memory.</p><p class="af" lang="af">Sy was dertien toe sy agter die draad gesit is. Sy is in 1983 oorlede, in haar negentigs, ’n ouma en oumagrootjie. Alles ná hierdie punt is lewende geheue.</p>
+</div></div></section>
+
+<section class="s" id="germiston" data-s="rand" data-y="1983" data-yl="Before 1975" data-ylaf="Voor 1975" data-p="Germiston, near Johannesburg" data-paf="Germiston, naby Johannesburg" data-lat="-26.22"><div class="in"><div class="txt">
+  <h2 class="en">Solomon takes a job.</h2><h2 class="af" lang="af">Solomon vat ’n werk.</h2>
+  <p class="en">His father farmed. So did his father’s father. Solomon is the eldest of the seven, the one in the middle of the back row in the brothers’ photograph. He was my grandfather. As far as I know, he is the one who leaves for the city. The job is in Germiston, just east of Johannesburg.</p><p class="af" lang="af">Sy pa het geboer. So ook sy pa se pa. Solomon is die oudste van die sewe, die een in die middel van die agterste ry op die broers se foto. Hy was my oupa. Sover ek weet, is hy die een wat stad toe gaan. Die werk is in Germiston, net oos van Johannesburg.</p>
+</div></div></section>
+
+<section class="s" data-s="vote" data-y="1994" data-p="South Africa" data-paf="Suid-Afrika" data-lat="-26.22"><div class="in"><div class="txt">
+  <h2>27 April 1994</h2>
+  <p class="en">I was born in Germiston on 27 April 1975. The day I turned nineteen, South Africa held the first election in which everyone could vote.</p><p class="af" lang="af">Ek is op 27 April 1975 in Germiston gebore. Die dag toe ek negentien word, hou Suid-Afrika die eerste verkiesing waarin almal kon stem.</p>
+</div></div></section>
+</main>
+
+<section id="line">
+  <div class="wrap">
+    <h2 class="en">The line</h2><h2 class="af" lang="af">Die lyn</h2>
+    <p class="lead en">Ten generations from Fremin’s mark to the seven children of Kalkdrift. Tap a name.</p><p class="lead af" lang="af">Tien geslagte, van Fremin se merk tot die sewe kinders van Kalkdrift. Tik op ’n naam.</p>
+    <div class="tree"><div id="tree"></div><aside id="who" aria-live="polite"></aside></div>
+  </div>
+  <blockquote class="wrap">
+    <p lang="af">Verdrukking, oorlog en lyding het feitlik geen geslag ontsnap nie. Tog was daar hoop, geloof en passie vir die toekoms wat nooit gewyk het nie.</p>
+    <p class="en">Hardly a generation escaped oppression, war and suffering. Yet there was hope, faith and a passion for the future that never gave way.</p>
+    <footer><span class="en">Willie Jacobs, grandson of Salomon and Martha, whose research this is</span><span class="af" lang="af">Willie Jacobs, kleinseun van Salomon en Martha, wie se navorsing hierdie is</span></footer>
+  </blockquote>
+</section>
+
+<section id="notes"><div class="wrap">
+  <h2 class="en">Where the records disagree</h2><h2 class="af" lang="af">Waar die rekords verskil</h2>
+  <div class="cols">
+    <p class="en"><b>Pierre’s birth.</b> The family register says 1643. The 1667 contract gives his age as about 27, so about 1640. The contract is the older source, and it is used here.</p><p class="af" lang="af"><b>Pierre se geboorte.</b> Die familieregister sê 1643. Volgens die kontrak van 1667 was hy omtrent 27, dus gebore omstreeks 1640. Die kontrak is die ouer bron, en dit word hier gebruik.</p>
+    <p class="en"><b>Suzanne’s birth.</b> The register says 1651. The contract makes her about 21 in 1667, so about 1646.</p><p class="af" lang="af"><b>Suzanne se geboorte.</b> Die register sê 1651. Volgens die kontrak was sy in 1667 omtrent 21, dus gebore omstreeks 1646.</p>
+    <p class="en"><b>The contract date.</b> The book’s summary says 3 September. The document says Sunday 3 July 1667, and 3 July was a Sunday.</p><p class="af" lang="af"><b>Die datum van die kontrak.</b> Die boek se opsomming sê 3 September. Die dokument sê Sondag 3 Julie 1667, en 3 Julie was ’n Sondag.</p>
+    <p class="en"><b>Suzanne’s death.</b> The book gives 18 December 1708 and, in a heading, 1713. Her estate was inventoried on 26 May 1708, so she had died by then. The book dates that inventory 1710.</p><p class="af" lang="af"><b>Suzanne se dood.</b> Die boek gee 18 Desember 1708 en, in ’n opskrif, 1713. Haar boedel is op 26 Mei 1708 opgeteken, dus was sy toe reeds oorlede. Die boek dateer daardie inventaris 1710.</p>
+    <p class="en"><b>Her second marriage.</b> The book says 1698. A baptism of June 1696 already lists her and Nicolas de Lanoy as witnesses together.</p><p class="af" lang="af"><b>Haar tweede huwelik.</b> Die boek sê 1698. ’n Doop van Junie 1696 noem haar en Nicolas de Lanoy reeds saam as getuies.</p>
+    <p class="en"><b>Ages aboard.</b> The published passenger list makes the children 17, 15 and 11. Their baptisms make them 16, 14 and 10 on sailing day.</p><p class="af" lang="af"><b>Ouderdomme aan boord.</b> Volgens die gepubliseerde passasierslys was die kinders 17, 15 en 11. Volgens hulle doopinskrywings was hulle met die vertrek 16, 14 en 10.</p>
+    <p class="en"><b>The commandant.</b> The book tags Pieter, born 1703, as a commandant at Blood River. That was Pieter Daniel Jacobs, two generations later.</p><p class="af" lang="af"><b>Die kommandant.</b> Die boek noem Pieter, gebore in 1703, ’n kommandant by Bloedrivier. Dit was Pieter Daniel Jacobs, twee geslagte later.</p>
+    <p class="en"><b>Salomon the elder.</b> Born 12 or 23 April 1845, depending on the register.</p><p class="af" lang="af"><b>Die ouer Salomon.</b> Gebore op 12 of 23 April 1845, afhangend van die register.</p>
+    <p class="en"><b>Salomon or Solomon.</b> The book spells the eldest son of 1909 Salomon, like his father. He and his own son used Solomon, so that is used for him here. His father’s marriage register and gravestone say Salomon. His father’s baptism entry says Salmon.</p><p class="af" lang="af"><b>Salomon of Solomon.</b> Die boek spel die oudste seun van 1909 se naam Salomon, soos sy pa s’n. Hy en sy eie seun het Solomon gebruik, daarom word dit hier vir hom gebruik. Sy pa se huweliksregister en grafsteen sê Salomon. Sy pa se doopinskrywing sê Salmon.</p>
+    <p class="en"><b>The eldest son’s family.</b> The book lists no wife or children for him. The link to the next generation comes from the family’s own tree on MyHeritage.</p><p class="af" lang="af"><b>Die oudste seun se gesin.</b> Die boek noem geen vrou of kinders vir hom nie. Die skakel met die volgende geslag kom uit die familie se eie stamboom op MyHeritage.</p>
+    <p class="en"><b>The groom’s age.</b> The 1909 marriage register says 28. By his baptism he was 31.</p><p class="af" lang="af"><b>Die bruidegom se ouderdom.</b> Die huweliksregister van 1909 sê 28. Volgens sy doop was hy 31.</p>
+    <p class="en"><b>The diamond.</b> Accounts put the find in late 1866 or early 1867.</p><p class="af" lang="af"><b>Die diamant.</b> Volgens verskillende weergawes is dit laat in 1866 of vroeg in 1867 gevind.</p>
+    <p class="en"><b>The pictures.</b> Coastlines, relief and rivers are real map data. The ship’s track, the shape of the valley, the farmhouse, the wagons, the camp, Germiston and the queue are interpretations.</p><p class="af" lang="af"><b>Die beelde.</b> Kuslyne, reliëf en riviere is werklike kaartdata. Die skip se roete, die vorm van die vallei, die plaashuis, die waens, die kamp, Germiston en die tou kiesers is vertolkings.</p>
+  </div>
+  <h3 class="en">Sources</h3><h3 class="af" lang="af">Bronne</h3>
+  <ul class="src">
+    <li>Willie Jacobs, <i>Die Jacobs Verhaal</i>, <span class="en">2014 and 2020, with research by Philippe Chapelin, Maureen de Villiers, Huib J. Plankeel and Gavin Lucas</span><span class="af" lang="af">2014 en 2020, met navorsing deur Philippe Chapelin, Maureen de Villiers, Huib J. Plankeel en Gavin Lucas</span></li>
+    <li><span class="en">Marriage contract, 3 July 1667,</span><span class="af" lang="af">Huwelikskontrak, 3 Julie 1667,</span> Archives départementales du Pas-de-Calais, 4 E 76/119</li>
+    <li>Gavin Lucas, <i>An Archaeology of Colonial Identity</i>, <span class="en">for the farm, the supplies and the 1708 inventory</span><span class="af" lang="af">oor die plaas, die voorrade en die inventaris van 1708</span></li>
+    <li><a href="https://www.wikitree.com/wiki/Jacob-374">Pierre Jacob</a> on WikiTree, and <a href="https://e-family.co.za/ffy/g5/p5211.htm">Suzanne de Vos</a> and <a href="https://www.e-family.co.za/ffy/g7/p7142.htm">Sara Jacob</a> at First Fifty Years</li>
+    <li><a href="https://www.WikiTree.com/photo.php/d/d1/Du_Toit-82.pdf">List of early Drakenstein land grants</a>, <span class="en">for the 1708 title</span><span class="af" lang="af">oor die titelakte van 1708</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Coenraad_de_Buys">Coenraad de Buys</a> and <a href="https://www.nisc.co.za/products/abstracts/22843/the-buysdorp-conundrum-constructing-and-articulating-community-and-identity-in-soutpansberg-limpopo-province">The Buysdorp conundrum</a></li>
+    <li><a href="https://www.scielo.org.za/j/she/a/5fLDskMfLwjvBVNHVB5cgxK/?lang=en">The Pniël land dispute</a>, <span class="en">for the village on Goede Hoop land</span><span class="af" lang="af">oor die dorp op Goede Hoop se grond</span></li>
+    <li><a href="https://www.citizen.co.za/heidelberg-nigel-heraut/news-headlines/local-news/2024/01/21/heidelberg-historical-figures-pd-jacobs/">P. D. Jacobs</a>, Heidelberg Heritage Association</li>
+    <li><a href="https://www.gia.edu/gia-news-research/historical-reading-diamond-fields-south-africa-1868-1893">The diamond fields of South Africa</a>, GIA, and <a href="https://paperspast.natlib.govt.nz/newspapers/GEST19330812.2.55">Erasmus Jacobs’s 1933 obituary</a></li>
+    <li><a href="https://www2.lib.uct.ac.za/mss/bccd/Histories/Kimberley/">Kimberley camp</a>, British Concentration Camps of the South African War, University of Cape Town</li>
+    <li><a href="https://scholar.sun.ac.za/handle/10019.1/1246?show=full">The Cape Rebel of the South African War</a>, Stellenbosch University</li>
+    <li><a href="https://repository.nwu.ac.za/items/7400ef6f-d818-4b3d-97d3-04899e37ef5b/full">The founding of the Vaalharts scheme</a>, North-West University</li>
+    <li><span class="en">Maps made with Natural Earth</span><span class="af" lang="af">Kaarte gemaak met Natural Earth</span></li>
+  </ul>
+</div></section>
+
+<script src="vendor/three-0.160.0.min.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/models.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/story.js"></script>
+</body>
+</html>
