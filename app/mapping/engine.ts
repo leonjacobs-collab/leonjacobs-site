@@ -425,8 +425,9 @@ export class AsciiMap {
     jobs.sort((a, b) => b.z - a.z);
     for (const job of jobs) job.run();
 
-    // Names go over everything, so they can always be read
+    // Names go over everything, so they can always be read; so does the tag that's picked
     map.nodes.forEach((node, i) => {
+      if (node.kind === "tag" && (i === this.chosen || i === this.hovered)) this.tag(i, this.seen[i], one);
       if (node.kind === "post" && this.words[i]) this.write(this.words[i]!, INK, this.brightness[i] * (i === this.chosen || i === this.hovered ? 1 : 0.35 + this.seen[i].near * 0.65));
     });
   }
