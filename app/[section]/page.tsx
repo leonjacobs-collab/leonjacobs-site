@@ -19,11 +19,6 @@ export async function generateMetadata({
   if (!SECTIONS.includes(section)) return {};
   return {
     title: section.charAt(0).toUpperCase() + section.slice(1),
-    alternates: {
-      types: {
-        "application/rss+xml": `/${section}/feed.xml`,
-      },
-    },
   };
 }
 
@@ -87,7 +82,7 @@ export default async function SectionPage({
 
       <hr className="divider" />
 
-      <FeedLink section={section} />
+      <FeedLink />
     </main>
   );
 }

@@ -90,6 +90,10 @@ export default function Home() {
         }}
       >
         &copy; <CurrentYear /> Leon Jacobs
+        {" · "}
+        <a href="/feed.xml" style={{ color: "inherit" }}>
+          rss
+        </a>
       </footer>
     </main>
   );

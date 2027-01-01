@@ -1,13 +1,7 @@
-interface FeedLinkProps {
-  /** Section name, or omit/pass "all" for the root combined feed */
-  section?: string;
-}
-
-export function FeedLink({ section }: FeedLinkProps) {
-  const href = !section || section === "all" ? "/feed.xml" : `/${section}/feed.xml`;
+export function FeedLink() {
   return (
     <a
-      href={href}
+      href="/feed.xml"
       className="feed-link"
       target="_blank"
       rel="noopener noreferrer"

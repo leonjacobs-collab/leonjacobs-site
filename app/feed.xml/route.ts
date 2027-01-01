@@ -1,17 +1,10 @@
 import { generateFeed } from "@/lib/feed";
 
-export async function GET() {
-  const xml = generateFeed("all", {
-    title: "leonmay.be",
-    description: "All posts by Leon Jacobs",
-    link: "https://leonmay.be",
-    feedLink: "https://leonmay.be/feed.xml",
-  });
+// Built once per deploy, and every new post is a deploy
+export const dynamic = "force-static";
 
-  return new Response(xml, {
-    headers: {
-      "Content-Type": "application/xml",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600",
-    },
+export async function GET() {
+  return new Response(await generateFeed(), {
+    headers: { "Content-Type": "application/xml; charset=utf-8" },
   });
 }
