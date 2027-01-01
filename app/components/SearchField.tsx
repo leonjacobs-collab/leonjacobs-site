@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useCallback, type FormEvent } from "react";
 
@@ -32,6 +33,7 @@ export function SearchField({ tags }: SearchFieldProps) {
 
   return (
     <div>
+      <div className="search-row">
       <form onSubmit={handleSubmit} className="search-form">
         <input
           type="text"
@@ -46,6 +48,8 @@ export function SearchField({ tags }: SearchFieldProps) {
           &rarr;
         </button>
       </form>
+      <Link href="/mapping" className="map-link">see it as a map &rarr;</Link>
+      </div>
 
       {tags.length > 0 && (
         <div
