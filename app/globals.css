@@ -525,6 +525,35 @@ a:hover {
   box-shadow: 0 0 12px var(--accent-glow);
 }
 
+/* ── The map, offered beside the search ──────────────────── */
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.search-row .search-form {
+  flex: 1 1 320px;
+}
+
+.map-link {
+  font-size: var(--text-base);
+  border: 1px solid var(--border-accent);
+  border-radius: 12px;
+  padding: 0.75em 1.1em;
+  white-space: nowrap;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.map-link:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
 /* ── Feed link ───────────────────────────────────────────── */
 
 .feed-link {

@@ -6,6 +6,7 @@ import { SECTIONS } from "@/lib/sections";
 import { ThemeToggle } from "./ThemeToggle";
 
 const ABOUT_ITEM = { label: "this guy", href: "/thisguy" };
+const MAP_ITEM = { label: "mapping", href: "/mapping" };
 const NAV_ITEMS = SECTIONS.map((s) => ({ label: s, href: `/${s}` }));
 
 export function SiteNav() {
@@ -18,6 +19,7 @@ export function SiteNav() {
   const currentSection = (() => {
     const seg = pathname.split("/").filter(Boolean)[0];
     if (seg === "thisguy") return ABOUT_ITEM.label;
+    if (seg === "mapping") return MAP_ITEM.label;
     if (seg && NAV_ITEMS.some((s) => s.label === seg)) return seg;
     return null;
   })();
@@ -110,7 +112,7 @@ export function SiteNav() {
               </button>
             </li>
             <li className="site-nav-divider" role="separator" aria-hidden="true" />
-            {NAV_ITEMS.map((s) => (
+            {[...NAV_ITEMS, MAP_ITEM].map((s) => (
               <li key={s.label} role="option" aria-selected={currentSection === s.label}>
                 <button
                   className={`site-nav-option${currentSection === s.label ? " active" : ""}`}
