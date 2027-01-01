@@ -3,6 +3,7 @@ import { getAllTags, getFeaturedPosts, getPublishedPosts } from "@/lib/posts";
 import mastheads from "@/content/masthead.json";
 import { today } from "@/lib/pickMasthead";
 import { PostCard } from "./components/PostCard";
+import { CurrentYear } from "./components/CurrentYear";
 import { SearchField } from "./components/SearchField";
 import Masthead from "./components/Masthead";
 
@@ -88,7 +89,7 @@ export default function Home() {
           color: "var(--fg-faint)",
         }}
       >
-        &copy; {new Date().getFullYear()} Leon Jacobs
+        &copy; <CurrentYear /> Leon Jacobs
       </footer>
     </main>
   );
