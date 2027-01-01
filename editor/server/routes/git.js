@@ -18,6 +18,7 @@ router.get("/status", async (_req, res) => {
       branch: status.current,
       clean: status.isClean(),
       files: status.files.length,
+      ahead: status.ahead, // committed here, but not sent to GitHub
       staged: status.staged.length,
       lastCommit: log.latest
         ? { hash: log.latest.hash.slice(0, 7), message: log.latest.message, date: log.latest.date }

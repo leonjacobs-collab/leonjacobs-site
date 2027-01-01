@@ -4,10 +4,14 @@ export default function StatusBar() {
   const [git, setGit] = useState(null);
 
   useEffect(() => {
-    fetch("/api/git/status")
-      .then((r) => r.json())
-      .then(setGit)
-      .catch(() => {});
+    const check = () =>
+      fetch("/api/git/status")
+        .then((r) => r.json())
+        .then(setGit)
+        .catch(() => {});
+    check();
+    const timer = setInterval(check, 5000);
+    return () => clearInterval(timer);
   }, []);
 
   return (
@@ -17,7 +21,9 @@ export default function StatusBar() {
           <>
             <span style={{ color: "var(--amber)" }}>{git.branch}</span>
             {" · "}
-            {git.clean ? (
+            {git.ahead > 0 ? (
+              <span style={{ color: "var(--amber)" }}>Saved here, but not sent to your site yet. Press Publish.</span>
+            ) : git.clean ? (
               <span style={{ color: "var(--green)" }}>clean</span>
             ) : (
               <span style={{ color: "var(--amber)" }}>{git.files} changed</span>

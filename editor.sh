@@ -34,7 +34,8 @@ echo "Starting editor server (port 4445)..."
 # --use-system-ca trusts the Mac's own certificates, which office networks rely on
 CA_FLAG=""
 node --use-system-ca -e "" 2>/dev/null && CA_FLAG="--use-system-ca"
-(cd "$DIR/editor/server" && node $CA_FLAG --watch index.js) &
+# No --watch: publishing can pull in new CMS code, and a restart halfway would stop it from sending
+(cd "$DIR/editor/server" && node $CA_FLAG index.js) &
 
 echo "Starting editor client (port 4444)..."
 (cd "$DIR/editor/client" && npx vite) &
